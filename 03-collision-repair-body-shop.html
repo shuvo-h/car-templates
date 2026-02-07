@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Precision Collision — Expert Auto Body Repair & Collision Center</title>
+    <meta name="description" content="Certified collision repair and auto body shop. Insurance approved, OEM parts, lifetime warranty. From fender benders to major collision — we restore your vehicle to factory condition.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        slate: {
+                            850: '#1a2332',
+                            925: '#0f1720',
+                            950: '#0a0f16',
+                        },
+                        red: {
+                            550: '#dc2626',
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['Outfit', 'system-ui', 'sans-serif'],
+                        body: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+
+        /* Before/After Slider */
+        .ba-container { position: relative; overflow: hidden; cursor: col-resize; }
+        .ba-after { position: absolute; top: 0; left: 0; height: 100%; overflow: hidden; }
+        .ba-slider { position: absolute; top: 0; bottom: 0; width: 4px; background: white; cursor: col-resize; z-index: 10; }
+        .ba-slider::after { content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 44px; height: 44px; background: white; border-radius: 50%; box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+        .ba-slider::before { content: '\f337'; font-family: 'Font Awesome 6 Free'; font-weight: 900; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 2; color: #0f1720; font-size: 14px; }
+
+        /* Timeline */
+        .timeline-line { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, #dc2626, #dc2626 60%, #e5e7eb); transform: translateX(-50%); }
+        @media (max-width: 1023px) { .timeline-line { left: 24px; } }
+
+        /* Horizontal scroll */
+        .scroll-track::-webkit-scrollbar { display: none; }
+        .scroll-track { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Marquee */
+        @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+        .marquee-track { animation: marquee 30s linear infinite; }
+        .marquee-track:hover { animation-play-state: paused; }
+
+        /* Testimonial fade */
+        .testimonial-slide { opacity: 0; position: absolute; transition: opacity 0.5s ease; }
+        .testimonial-slide.active { opacity: 1; position: relative; }
+    </style>
+</head>
+<body class="font-body text-gray-400 bg-slate-950 antialiased">
+
+    <!-- ========== HEADER — Transparent overlay, minimal ========== -->
+    <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" id="header">
+        <div class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-3 group">
+                    <div class="relative">
+                        <div class="w-10 h-10 bg-red-600 rotate-45 rounded-sm"></div>
+                        <i class="fa-solid fa-car-burst text-white text-sm absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 -rotate-0"></i>
+                    </div>
+                    <span class="font-heading text-xl font-bold text-white tracking-tight ml-1">
+                        PRECISION<span class="text-red-500">.</span>
+                    </span>
+                </a>
+
+                <!-- Desktop Nav — pill style -->
+                <nav class="hidden lg:flex items-center bg-white/5 backdrop-blur-xl border border-white/10 rounded-full px-2 py-1.5">
+                    <a href="#home" class="px-4 py-1.5 text-sm font-medium text-white rounded-full bg-white/10">Home</a>
+                    <a href="#services" class="px-4 py-1.5 text-sm font-medium text-gray-400 hover:text-white rounded-full hover:bg-white/5 transition-all">Services</a>
+                    <a href="#process" class="px-4 py-1.5 text-sm font-medium text-gray-400 hover:text-white rounded-full hover:bg-white/5 transition-all">Process</a>
+                    <a href="#results" class="px-4 py-1.5 text-sm font-medium text-gray-400 hover:text-white rounded-full hover:bg-white/5 transition-all">Results</a>
+                    <a href="#reviews" class="px-4 py-1.5 text-sm font-medium text-gray-400 hover:text-white rounded-full hover:bg-white/5 transition-all">Reviews</a>
+                    <a href="#contact" class="px-4 py-1.5 text-sm font-medium text-gray-400 hover:text-white rounded-full hover:bg-white/5 transition-all">Contact</a>
+                </nav>
+
+                <!-- Right side -->
+                <div class="hidden lg:flex items-center space-x-4">
+                    <a href="tel:+15553214567" class="text-gray-400 hover:text-white text-sm font-medium transition-colors">
+                        <i class="fa-solid fa-phone text-red-500 mr-2"></i>(555) 321-4567
+                    </a>
+                    <a href="#contact" class="bg-red-600 hover:bg-red-700 text-white px-6 py-2.5 rounded-full text-sm font-semibold transition-all">
+                        Get Estimate
+                    </a>
+                </div>
+
+                <button id="mobile-menu-btn" class="lg:hidden text-white p-2">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-slate-925/98 backdrop-blur-xl border-t border-white/10">
+            <div class="px-5 py-5 space-y-1">
+                <a href="#home" class="block py-2.5 px-4 text-sm font-medium text-white rounded-lg bg-white/5">Home</a>
+                <a href="#services" class="block py-2.5 px-4 text-sm font-medium text-gray-400 rounded-lg">Services</a>
+                <a href="#process" class="block py-2.5 px-4 text-sm font-medium text-gray-400 rounded-lg">Process</a>
+                <a href="#results" class="block py-2.5 px-4 text-sm font-medium text-gray-400 rounded-lg">Results</a>
+                <a href="#reviews" class="block py-2.5 px-4 text-sm font-medium text-gray-400 rounded-lg">Reviews</a>
+                <a href="#contact" class="block py-2.5 px-4 text-sm font-medium text-gray-400 rounded-lg">Contact</a>
+                <div class="pt-3 border-t border-white/10 mt-3 flex gap-3">
+                    <a href="tel:+15553214567" class="flex-1 text-center py-3 border border-white/10 rounded-full text-white text-sm font-medium">
+                        <i class="fa-solid fa-phone mr-2"></i>Call
+                    </a>
+                    <a href="#contact" class="flex-1 text-center py-3 bg-red-600 rounded-full text-white text-sm font-semibold">
+                        Get Estimate
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== HERO — Split screen: text left / image right ========== -->
+    <section id="home" class="min-h-screen flex items-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-slate-950 via-slate-925 to-slate-950"></div>
+        <!-- Subtle grid pattern -->
+        <div class="absolute inset-0 opacity-[0.03]" style="background-image: url('data:image/svg+xml,%3Csvg width=&quot;60&quot; height=&quot;60&quot; xmlns=&quot;http://www.w3.org/2000/svg&quot;%3E%3Cpath d=&quot;M60 0H0v60&quot; fill=&quot;none&quot; stroke=&quot;white&quot; stroke-width=&quot;1&quot;/%3E%3C/svg%3E');"></div>
+
+        <div class="relative max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-32 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Left content — 5 cols -->
+                <div class="lg:col-span-5">
+                    <div class="flex items-center space-x-3 mb-8">
+                        <div class="h-px w-10 bg-red-600"></div>
+                        <span class="text-red-500 text-sm font-semibold uppercase tracking-widest">I-CAR Gold Class Certified</span>
+                    </div>
+                    <h1 class="font-heading text-4xl sm:text-5xl lg:text-[3.4rem] font-extrabold text-white leading-[1.1] mb-6">
+                        We Restore What
+                        <span class="relative inline-block">
+                            Accidents
+                            <svg class="absolute -bottom-1 left-0 w-full" height="8" viewBox="0 0 200 8" fill="none"><path d="M1 5.5C40 2 80 2 100 4.5C120 7 160 3 199 5.5" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/></svg>
+                        </span>
+                        Take Away.
+                    </h1>
+                    <p class="text-gray-400 text-lg leading-relaxed mb-10 max-w-md">
+                        Expert collision repair with factory-level precision. Insurance approved. Lifetime warranty on all work. Your car leaves looking like it never happened.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-3 mb-12">
+                        <a href="#contact" class="inline-flex items-center justify-center bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-full text-sm font-bold transition-all group">
+                            <span>Get Free Estimate</span>
+                            <i class="fa-solid fa-arrow-right ml-3 group-hover:translate-x-1 transition-transform"></i>
+                        </a>
+                        <a href="#process" class="inline-flex items-center justify-center border border-white/15 hover:border-white/30 text-white px-8 py-4 rounded-full text-sm font-medium transition-all">
+                            <i class="fa-regular fa-circle-play mr-2"></i>See Our Process
+                        </a>
+                    </div>
+                    <!-- Mini stats row -->
+                    <div class="flex items-center space-x-8">
+                        <div>
+                            <div class="text-2xl font-heading font-bold text-white">15K+</div>
+                            <div class="text-xs text-gray-500 font-medium">Repairs Done</div>
+                        </div>
+                        <div class="w-px h-10 bg-white/10"></div>
+                        <div>
+                            <div class="text-2xl font-heading font-bold text-white">Lifetime</div>
+                            <div class="text-xs text-gray-500 font-medium">Warranty</div>
+                        </div>
+                        <div class="w-px h-10 bg-white/10"></div>
+                        <div>
+                            <div class="text-2xl font-heading font-bold text-white">4.9<i class="fa-solid fa-star text-red-500 text-xs ml-1"></i></div>
+                            <div class="text-xs text-gray-500 font-medium">Google Rating</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right image — 7 cols, stacked/overlapping layout -->
+                <div class="lg:col-span-7 relative">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl shadow-black/40 ml-0 lg:ml-10">
+                        <img src="https://images.unsplash.com/photo-1603553329474-99f95f35394f?auto=format&fit=crop&w=1000&q=80"
+                             alt="Professional auto body repair in progress"
+                             class="w-full h-[350px] sm:h-[450px] lg:h-[520px] object-cover">
+                        <!-- Floating badge bottom-left -->
+                        <div class="absolute bottom-6 left-6 bg-slate-950/80 backdrop-blur-md border border-white/10 rounded-2xl px-5 py-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-red-600 rounded-xl flex items-center justify-center">
+                                    <i class="fa-solid fa-shield-halved text-white text-sm"></i>
+                                </div>
+                                <div>
+                                    <div class="text-white text-sm font-bold">Insurance Approved</div>
+                                    <div class="text-gray-400 text-xs">All major providers accepted</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Small floating image overlapping -->
+                    <div class="hidden lg:block absolute -bottom-8 -left-6 w-48 h-36 rounded-2xl overflow-hidden border-4 border-slate-950 shadow-xl">
+                        <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=300&q=80"
+                             alt="Restored vehicle" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== INSURANCE PARTNERS — Marquee scroll ========== -->
+    <section class="py-10 bg-slate-925 border-y border-white/5 overflow-hidden">
+        <div class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 mb-6">
+            <p class="text-xs text-gray-500 uppercase tracking-widest font-semibold text-center">Approved by All Major Insurance Providers</p>
+        </div>
+        <div class="relative overflow-hidden">
+            <div class="marquee-track flex items-center space-x-16 whitespace-nowrap w-max">
+                <!-- Repeated twice for seamless loop -->
+                <span class="text-gray-600 font-heading font-bold text-xl tracking-wide">State Farm</span>
+                <span class="text-gray-700">|</span>
+                <span class="text-gray-600 font-heading font-bold text-xl tracking-wide">GEICO</span>
+                <span class="text-gray-700">|</span>
+                <span class="text-gray-600 font-heading font-bold text-xl tracking-wide">Progressive</span>
+                <span class="text-gray-700">|</span>
+                <span class="text-gray-600 font-heading font-bold text-xl tracking-wide">Allstate</span>
+                <span class="text-gray-700">|</span>
+                <span class="text-gray-600 font-heading font-bold text-xl tracking-wide">USAA</span>
+                <span class="text-gray-700">|</span>
+                <span class="text-gray-600 font-heading font-bold text-xl tracking-wide">Liberty Mutual</span>
+                <span class="text-gray-700">|</span>
+                <span class="text-gray-600 font-heading font-bold text-xl tracking-wide">Nationwide</span>
+                <span class="text-gray-700">|</span>
+                <span class="text-gray-600 font-heading font-bold text-xl tracking-wide">Farmers</span>
+                <span class="text-gray-700">|</span>
+                <!-- Repeat -->
+                <span class="text-gray-600 font-heading font-bold text-xl tracking-wide">State Farm</span>
+                <span class="text-gray-700">|</span>
+                <span class="text-gray-600 font-heading font-bold text-xl tracking-wide">GEICO</span>
+                <span class="text-gray-700">|</span>
+                <span class="text-gray-600 font-heading font-bold text-xl tracking-wide">Progressive</span>
+                <span class="text-gray-700">|</span>
+                <span class="text-gray-600 font-heading font-bold text-xl tracking-wide">Allstate</span>
+                <span class="text-gray-700">|</span>
+                <span class="text-gray-600 font-heading font-bold text-xl tracking-wide">USAA</span>
+                <span class="text-gray-700">|</span>
+                <span class="text-gray-600 font-heading font-bold text-xl tracking-wide">Liberty Mutual</span>
+                <span class="text-gray-700">|</span>
+                <span class="text-gray-600 font-heading font-bold text-xl tracking-wide">Nationwide</span>
+                <span class="text-gray-700">|</span>
+                <span class="text-gray-600 font-heading font-bold text-xl tracking-wide">Farmers</span>
+                <span class="text-gray-700">|</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SERVICES — Horizontal scroll cards ========== -->
+    <section id="services" class="py-20 lg:py-28 bg-slate-950">
+        <div class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+            <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between mb-12 gap-6">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="h-px w-10 bg-red-600"></div>
+                        <span class="text-red-500 text-sm font-semibold uppercase tracking-widest">What We Fix</span>
+                    </div>
+                    <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white">Collision & Body Services</h2>
+                </div>
+                <div class="flex space-x-3">
+                    <button id="scroll-left" class="w-11 h-11 rounded-full border border-white/15 hover:border-white/40 flex items-center justify-center text-gray-400 hover:text-white transition-all">
+                        <i class="fa-solid fa-arrow-left text-sm"></i>
+                    </button>
+                    <button id="scroll-right" class="w-11 h-11 rounded-full border border-white/15 hover:border-white/40 flex items-center justify-center text-gray-400 hover:text-white transition-all">
+                        <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Horizontal scrolling cards -->
+        <div id="services-track" class="scroll-track flex gap-5 overflow-x-auto px-5 sm:px-8 lg:px-12 pb-4 snap-x snap-mandatory">
+            <!-- Card 1 -->
+            <div class="flex-shrink-0 w-[300px] sm:w-[340px] snap-start bg-slate-925 border border-white/5 rounded-2xl overflow-hidden group hover:border-red-600/30 transition-all">
+                <div class="h-44 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1603553329474-99f95f35394f?auto=format&fit=crop&w=500&q=80"
+                         alt="Collision repair" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="p-6">
+                    <h3 class="font-heading text-lg font-bold text-white mb-2">Collision Repair</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Full structural repair from minor fender benders to major collisions. Restored to factory specs.</p>
+                </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="flex-shrink-0 w-[300px] sm:w-[340px] snap-start bg-slate-925 border border-white/5 rounded-2xl overflow-hidden group hover:border-red-600/30 transition-all">
+                <div class="h-44 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=500&q=80"
+                         alt="Auto painting" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="p-6">
+                    <h3 class="font-heading text-lg font-bold text-white mb-2">Paint & Refinishing</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Computerized color matching and professional spray booth for a flawless factory-match finish.</p>
+                </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="flex-shrink-0 w-[300px] sm:w-[340px] snap-start bg-slate-925 border border-white/5 rounded-2xl overflow-hidden group hover:border-red-600/30 transition-all">
+                <div class="h-44 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=500&q=80"
+                         alt="Dent repair" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="p-6">
+                    <h3 class="font-heading text-lg font-bold text-white mb-2">Dent & Ding Removal</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Paintless dent repair for minor dents and dings. Preserve your original paint, save time and money.</p>
+                </div>
+            </div>
+            <!-- Card 4 -->
+            <div class="flex-shrink-0 w-[300px] sm:w-[340px] snap-start bg-slate-925 border border-white/5 rounded-2xl overflow-hidden group hover:border-red-600/30 transition-all">
+                <div class="h-44 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?auto=format&fit=crop&w=500&q=80"
+                         alt="Frame straightening" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="p-6">
+                    <h3 class="font-heading text-lg font-bold text-white mb-2">Frame Straightening</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Laser-guided frame and unibody repair equipment to restore structural integrity to exact specs.</p>
+                </div>
+            </div>
+            <!-- Card 5 -->
+            <div class="flex-shrink-0 w-[300px] sm:w-[340px] snap-start bg-slate-925 border border-white/5 rounded-2xl overflow-hidden group hover:border-red-600/30 transition-all">
+                <div class="h-44 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?auto=format&fit=crop&w=500&q=80"
+                         alt="Bumper repair" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="p-6">
+                    <h3 class="font-heading text-lg font-bold text-white mb-2">Bumper Repair</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Cracked, dented, or scuffed bumpers repaired or replaced. Front and rear, all vehicle types.</p>
+                </div>
+            </div>
+            <!-- Card 6 -->
+            <div class="flex-shrink-0 w-[300px] sm:w-[340px] snap-start bg-slate-925 border border-white/5 rounded-2xl overflow-hidden group hover:border-red-600/30 transition-all">
+                <div class="h-44 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=500&q=80"
+                         alt="Glass replacement" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                </div>
+                <div class="p-6">
+                    <h3 class="font-heading text-lg font-bold text-white mb-2">Glass & ADAS Calibration</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Windshield and auto glass replacement with ADAS sensor recalibration for modern safety systems.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PROCESS — Alternating timeline ========== -->
+    <section id="process" class="py-20 lg:py-28 bg-slate-925">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12">
+            <div class="text-center mb-20">
+                <div class="flex items-center justify-center space-x-3 mb-4">
+                    <div class="h-px w-10 bg-red-600"></div>
+                    <span class="text-red-500 text-sm font-semibold uppercase tracking-widest">How It Works</span>
+                    <div class="h-px w-10 bg-red-600"></div>
+                </div>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white">Your Repair Journey</h2>
+            </div>
+
+            <!-- Timeline -->
+            <div class="relative">
+                <div class="timeline-line hidden lg:block"></div>
+
+                <!-- Step 1 — Left -->
+                <div class="relative flex flex-col lg:flex-row items-start lg:items-center mb-16 lg:mb-20">
+                    <div class="lg:w-1/2 lg:pr-16 lg:text-right order-2 lg:order-1">
+                        <h3 class="font-heading text-xl font-bold text-white mb-2">Free Damage Assessment</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Bring your vehicle in or send us photos. We'll provide a detailed repair plan and transparent cost estimate — no obligation.</p>
+                    </div>
+                    <div class="flex items-center order-1 lg:order-2 mb-4 lg:mb-0 lg:absolute lg:left-1/2 lg:-translate-x-1/2 z-10">
+                        <div class="w-12 h-12 rounded-full bg-red-600 flex items-center justify-center text-white font-heading font-bold shadow-lg shadow-red-600/30">01</div>
+                    </div>
+                    <div class="lg:w-1/2 lg:pl-16 order-3"></div>
+                </div>
+
+                <!-- Step 2 — Right -->
+                <div class="relative flex flex-col lg:flex-row items-start lg:items-center mb-16 lg:mb-20">
+                    <div class="lg:w-1/2 lg:pr-16 order-2 lg:order-1"></div>
+                    <div class="flex items-center order-1 lg:order-2 mb-4 lg:mb-0 lg:absolute lg:left-1/2 lg:-translate-x-1/2 z-10">
+                        <div class="w-12 h-12 rounded-full bg-red-600 flex items-center justify-center text-white font-heading font-bold shadow-lg shadow-red-600/30">02</div>
+                    </div>
+                    <div class="lg:w-1/2 lg:pl-16 order-3">
+                        <h3 class="font-heading text-xl font-bold text-white mb-2">Insurance Coordination</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">We handle all the paperwork. We work directly with your insurance company so you don't have to stress about claims.</p>
+                    </div>
+                </div>
+
+                <!-- Step 3 — Left -->
+                <div class="relative flex flex-col lg:flex-row items-start lg:items-center mb-16 lg:mb-20">
+                    <div class="lg:w-1/2 lg:pr-16 lg:text-right order-2 lg:order-1">
+                        <h3 class="font-heading text-xl font-bold text-white mb-2">Expert Repair & Paint</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Our I-CAR certified techs get to work using OEM parts, laser-guided frames, and downdraft paint booths for factory-quality results.</p>
+                    </div>
+                    <div class="flex items-center order-1 lg:order-2 mb-4 lg:mb-0 lg:absolute lg:left-1/2 lg:-translate-x-1/2 z-10">
+                        <div class="w-12 h-12 rounded-full bg-red-600 flex items-center justify-center text-white font-heading font-bold shadow-lg shadow-red-600/30">03</div>
+                    </div>
+                    <div class="lg:w-1/2 lg:pl-16 order-3"></div>
+                </div>
+
+                <!-- Step 4 — Right -->
+                <div class="relative flex flex-col lg:flex-row items-start lg:items-center mb-16 lg:mb-20">
+                    <div class="lg:w-1/2 lg:pr-16 order-2 lg:order-1"></div>
+                    <div class="flex items-center order-1 lg:order-2 mb-4 lg:mb-0 lg:absolute lg:left-1/2 lg:-translate-x-1/2 z-10">
+                        <div class="w-12 h-12 rounded-full bg-red-600 flex items-center justify-center text-white font-heading font-bold shadow-lg shadow-red-600/30">04</div>
+                    </div>
+                    <div class="lg:w-1/2 lg:pl-16 order-3">
+                        <h3 class="font-heading text-xl font-bold text-white mb-2">Quality Inspection</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Every repair goes through a rigorous multi-point inspection. We check fit, finish, alignment, and safety before you see it.</p>
+                    </div>
+                </div>
+
+                <!-- Step 5 — Left -->
+                <div class="relative flex flex-col lg:flex-row items-start lg:items-center">
+                    <div class="lg:w-1/2 lg:pr-16 lg:text-right order-2 lg:order-1">
+                        <h3 class="font-heading text-xl font-bold text-white mb-2">Delivery & Lifetime Warranty</h3>
+                        <p class="text-gray-500 text-sm leading-relaxed">Pick up your restored vehicle with a full lifetime warranty. We stand behind every repair, every panel, every paint job.</p>
+                    </div>
+                    <div class="flex items-center order-1 lg:order-2 mb-4 lg:mb-0 lg:absolute lg:left-1/2 lg:-translate-x-1/2 z-10">
+                        <div class="w-12 h-12 rounded-full bg-red-600 flex items-center justify-center text-white font-heading font-bold shadow-lg shadow-red-600/30">05</div>
+                    </div>
+                    <div class="lg:w-1/2 lg:pl-16 order-3"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== BEFORE / AFTER — Interactive slider ========== -->
+    <section id="results" class="py-20 lg:py-28 bg-slate-950">
+        <div class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+            <div class="text-center mb-16">
+                <div class="flex items-center justify-center space-x-3 mb-4">
+                    <div class="h-px w-10 bg-red-600"></div>
+                    <span class="text-red-500 text-sm font-semibold uppercase tracking-widest">Our Results</span>
+                    <div class="h-px w-10 bg-red-600"></div>
+                </div>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white mb-3">See the Transformation</h2>
+                <p class="text-gray-500 text-base">Drag the slider to compare before and after our repair work.</p>
+            </div>
+
+            <!-- Before/After Slider -->
+            <div class="max-w-4xl mx-auto">
+                <div class="ba-container rounded-2xl overflow-hidden h-[300px] sm:h-[400px] lg:h-[480px] relative select-none" id="ba-slider">
+                    <!-- Before (full) -->
+                    <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1200&q=80"
+                         alt="Vehicle before repair" class="w-full h-full object-cover">
+                    <!-- Label -->
+                    <span class="absolute top-5 right-5 bg-black/60 backdrop-blur-sm text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">Before</span>
+
+                    <!-- After (clipped) -->
+                    <div class="ba-after" style="width: 50%;" id="ba-after">
+                        <img src="https://images.unsplash.com/photo-1494976388531-d1058494ceb8?auto=format&fit=crop&w=1200&q=80"
+                             alt="Vehicle after repair" class="w-full h-full object-cover" style="min-width: 0;" id="ba-after-img">
+                        <span class="absolute top-5 left-5 bg-red-600/80 backdrop-blur-sm text-white text-xs font-bold px-3 py-1.5 rounded-full uppercase tracking-wider">After</span>
+                    </div>
+
+                    <!-- Slider handle -->
+                    <div class="ba-slider" style="left: 50%;" id="ba-handle"></div>
+                </div>
+            </div>
+
+            <!-- Gallery row below -->
+            <div class="grid grid-cols-3 gap-4 mt-6 max-w-4xl mx-auto">
+                <div class="rounded-xl overflow-hidden h-28 sm:h-36 opacity-60 hover:opacity-100 transition-opacity cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1603553329474-99f95f35394f?auto=format&fit=crop&w=400&q=80"
+                         alt="Repair work 1" class="w-full h-full object-cover">
+                </div>
+                <div class="rounded-xl overflow-hidden h-28 sm:h-36 opacity-60 hover:opacity-100 transition-opacity cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=400&q=80"
+                         alt="Paint booth work" class="w-full h-full object-cover">
+                </div>
+                <div class="rounded-xl overflow-hidden h-28 sm:h-36 opacity-60 hover:opacity-100 transition-opacity cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=400&q=80"
+                         alt="Completed restoration" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CERTIFICATIONS — Full-width grid of badges ========== -->
+    <section class="py-16 bg-slate-925 border-y border-white/5">
+        <div class="max-w-5xl mx-auto px-5 sm:px-8 lg:px-12">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 items-center text-center">
+                <div>
+                    <i class="fa-solid fa-medal text-red-500 text-3xl mb-3"></i>
+                    <div class="text-white font-heading font-bold text-sm">I-CAR Gold Class</div>
+                    <div class="text-gray-500 text-xs mt-1">Top 10% nationwide</div>
+                </div>
+                <div>
+                    <i class="fa-solid fa-certificate text-red-500 text-3xl mb-3"></i>
+                    <div class="text-white font-heading font-bold text-sm">ASE Certified</div>
+                    <div class="text-gray-500 text-xs mt-1">Every technician</div>
+                </div>
+                <div>
+                    <i class="fa-solid fa-industry text-red-500 text-3xl mb-3"></i>
+                    <div class="text-white font-heading font-bold text-sm">OEM Certified</div>
+                    <div class="text-gray-500 text-xs mt-1">Factory-approved parts</div>
+                </div>
+                <div>
+                    <i class="fa-solid fa-shield-halved text-red-500 text-3xl mb-3"></i>
+                    <div class="text-white font-heading font-bold text-sm">Lifetime Warranty</div>
+                    <div class="text-gray-500 text-xs mt-1">On all repairs</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TESTIMONIALS — Single large rotating testimonial ========== -->
+    <section id="reviews" class="py-20 lg:py-28 bg-slate-950">
+        <div class="max-w-4xl mx-auto px-5 sm:px-8 lg:px-12">
+            <div class="text-center mb-16">
+                <div class="flex items-center justify-center space-x-3 mb-4">
+                    <div class="h-px w-10 bg-red-600"></div>
+                    <span class="text-red-500 text-sm font-semibold uppercase tracking-widest">Testimonials</span>
+                    <div class="h-px w-10 bg-red-600"></div>
+                </div>
+                <h2 class="font-heading text-3xl sm:text-4xl font-extrabold text-white">What Clients Say</h2>
+            </div>
+
+            <!-- Large single testimonial with navigation -->
+            <div class="relative bg-slate-925 border border-white/5 rounded-3xl p-8 sm:p-12 lg:p-16 text-center">
+                <i class="fa-solid fa-quote-left text-red-600/20 text-6xl mb-8 block"></i>
+
+                <div id="testimonial-container" class="relative min-h-[200px]">
+                    <!-- Slide 1 -->
+                    <div class="testimonial-slide active">
+                        <p class="text-white text-lg sm:text-xl leading-relaxed mb-8 max-w-2xl mx-auto font-light">
+                            "A truck hit my parked car and destroyed the entire driver's side. Precision made it look like it never happened. You literally cannot tell. The color match is perfect, the panels are perfectly aligned. Absolutely incredible work."
+                        </p>
+                        <div class="flex flex-col items-center">
+                            <div class="flex text-red-500 text-sm mb-3 space-x-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <div class="text-white font-bold">Robert Chen</div>
+                            <div class="text-gray-500 text-sm">2023 BMW 3 Series — Major Collision Repair</div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="testimonial-slide">
+                        <p class="text-white text-lg sm:text-xl leading-relaxed mb-8 max-w-2xl mx-auto font-light">
+                            "They handled everything with my insurance — I barely had to lift a finger. Dropped off the car, got a rental sorted, and picked it up a week later looking brand new. Best body shop experience I've ever had."
+                        </p>
+                        <div class="flex flex-col items-center">
+                            <div class="flex text-red-500 text-sm mb-3 space-x-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <div class="text-white font-bold">Amanda Foster</div>
+                            <div class="text-gray-500 text-sm">2022 Toyota RAV4 — Rear-End Collision</div>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="testimonial-slide">
+                        <p class="text-white text-lg sm:text-xl leading-relaxed mb-8 max-w-2xl mx-auto font-light">
+                            "I was devastated when someone scraped the entire side of my new car. Precision not only fixed it perfectly, they kept me updated every step of the way. The lifetime warranty gives me total peace of mind."
+                        </p>
+                        <div class="flex flex-col items-center">
+                            <div class="flex text-red-500 text-sm mb-3 space-x-1">
+                                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            </div>
+                            <div class="text-white font-bold">Marcus Williams</div>
+                            <div class="text-gray-500 text-sm">2024 Hyundai Tucson — Side Panel Repair & Paint</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <div class="flex items-center justify-center space-x-4 mt-10">
+                    <button id="prev-testimonial" class="w-10 h-10 rounded-full border border-white/15 hover:border-white/40 flex items-center justify-center text-gray-400 hover:text-white transition-all">
+                        <i class="fa-solid fa-arrow-left text-sm"></i>
+                    </button>
+                    <div class="flex space-x-2" id="testimonial-dots">
+                        <button class="w-2.5 h-2.5 rounded-full bg-red-600"></button>
+                        <button class="w-2.5 h-2.5 rounded-full bg-white/20"></button>
+                        <button class="w-2.5 h-2.5 rounded-full bg-white/20"></button>
+                    </div>
+                    <button id="next-testimonial" class="w-10 h-10 rounded-full border border-white/15 hover:border-white/40 flex items-center justify-center text-gray-400 hover:text-white transition-all">
+                        <i class="fa-solid fa-arrow-right text-sm"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CONTACT — Asymmetric split: image left, form right ========== -->
+    <section id="contact" class="py-20 lg:py-28 bg-slate-925">
+        <div class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-0 bg-slate-950 rounded-3xl overflow-hidden border border-white/5">
+                <!-- Left — image with overlay text -->
+                <div class="lg:col-span-5 relative min-h-[300px] lg:min-h-0">
+                    <img src="https://images.unsplash.com/photo-1625047509248-ec889cbff17f?auto=format&fit=crop&w=800&q=80"
+                         alt="Our collision center" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent"></div>
+                    <div class="absolute bottom-8 left-8 right-8">
+                        <h3 class="font-heading text-2xl font-bold text-white mb-4">Get Your Free Estimate</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-9 h-9 bg-red-600/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-phone text-red-500 text-sm"></i>
+                                </div>
+                                <div>
+                                    <div class="text-gray-400 text-xs">Call Us</div>
+                                    <a href="tel:+15553214567" class="text-white text-sm font-semibold">(555) 321-4567</a>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-9 h-9 bg-red-600/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-location-dot text-red-500 text-sm"></i>
+                                </div>
+                                <div>
+                                    <div class="text-gray-400 text-xs">Visit Us</div>
+                                    <span class="text-white text-sm font-semibold">789 Industrial Blvd, Suite 100</span>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-9 h-9 bg-red-600/20 rounded-lg flex items-center justify-center flex-shrink-0">
+                                    <i class="fa-solid fa-clock text-red-500 text-sm"></i>
+                                </div>
+                                <div>
+                                    <div class="text-gray-400 text-xs">Hours</div>
+                                    <span class="text-white text-sm font-semibold">Mon-Fri 8am–6pm, Sat 9am–2pm</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right — form -->
+                <div class="lg:col-span-7 p-8 sm:p-10 lg:p-14">
+                    <div class="flex items-center space-x-3 mb-2">
+                        <div class="h-px w-8 bg-red-600"></div>
+                        <span class="text-red-500 text-sm font-semibold uppercase tracking-widest">Contact</span>
+                    </div>
+                    <h3 class="font-heading text-2xl font-bold text-white mb-8">Request a Free Damage Assessment</h3>
+                    <form class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-400 mb-2">Full Name</label>
+                                <input type="text" placeholder="John Smith" class="w-full px-4 py-3.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-600 focus:border-red-600 focus:ring-1 focus:ring-red-600/50 outline-none transition-all text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-400 mb-2">Phone</label>
+                                <input type="tel" placeholder="(555) 000-0000" class="w-full px-4 py-3.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-600 focus:border-red-600 focus:ring-1 focus:ring-red-600/50 outline-none transition-all text-sm">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Email</label>
+                            <input type="email" placeholder="john@example.com" class="w-full px-4 py-3.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-600 focus:border-red-600 focus:ring-1 focus:ring-red-600/50 outline-none transition-all text-sm">
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-400 mb-2">Vehicle Year / Make / Model</label>
+                                <input type="text" placeholder="2023 Honda Civic" class="w-full px-4 py-3.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-600 focus:border-red-600 focus:ring-1 focus:ring-red-600/50 outline-none transition-all text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-400 mb-2">Insurance Provider</label>
+                                <select class="w-full px-4 py-3.5 rounded-xl bg-white/5 border border-white/10 text-gray-500 focus:border-red-600 focus:ring-1 focus:ring-red-600/50 outline-none transition-all text-sm">
+                                    <option value="">Select provider...</option>
+                                    <option>State Farm</option>
+                                    <option>GEICO</option>
+                                    <option>Progressive</option>
+                                    <option>Allstate</option>
+                                    <option>USAA</option>
+                                    <option>Liberty Mutual</option>
+                                    <option>Nationwide</option>
+                                    <option>Self-Pay / No Insurance</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Describe the Damage</label>
+                            <textarea rows="4" placeholder="Tell us what happened and what damage you can see..." class="w-full px-4 py-3.5 rounded-xl bg-white/5 border border-white/10 text-white placeholder-gray-600 focus:border-red-600 focus:ring-1 focus:ring-red-600/50 outline-none transition-all text-sm resize-none"></textarea>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                            <button type="submit" class="flex-1 bg-red-600 hover:bg-red-700 text-white py-3.5 rounded-full text-sm font-bold transition-all flex items-center justify-center space-x-2">
+                                <span>Submit for Free Estimate</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                            <a href="tel:+15553214567" class="flex-1 border border-white/10 hover:border-white/20 text-white py-3.5 rounded-full text-sm font-semibold transition-all flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-phone text-red-500"></i>
+                                <span>Call Instead</span>
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER — Minimal 2-row ========== -->
+    <footer class="bg-slate-950 border-t border-white/5">
+        <div class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-12">
+            <!-- Top row -->
+            <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 mb-10">
+                <div class="flex items-center space-x-3">
+                    <div class="relative">
+                        <div class="w-9 h-9 bg-red-600 rotate-45 rounded-sm"></div>
+                        <i class="fa-solid fa-car-burst text-white text-xs absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></i>
+                    </div>
+                    <span class="font-heading text-lg font-bold text-white tracking-tight">PRECISION<span class="text-red-500">.</span></span>
+                </div>
+                <nav class="flex flex-wrap items-center gap-x-8 gap-y-3">
+                    <a href="#home" class="text-gray-500 hover:text-white text-sm font-medium transition-colors">Home</a>
+                    <a href="#services" class="text-gray-500 hover:text-white text-sm font-medium transition-colors">Services</a>
+                    <a href="#process" class="text-gray-500 hover:text-white text-sm font-medium transition-colors">Process</a>
+                    <a href="#results" class="text-gray-500 hover:text-white text-sm font-medium transition-colors">Results</a>
+                    <a href="#reviews" class="text-gray-500 hover:text-white text-sm font-medium transition-colors">Reviews</a>
+                    <a href="#contact" class="text-gray-500 hover:text-white text-sm font-medium transition-colors">Contact</a>
+                </nav>
+                <div class="flex items-center space-x-3">
+                    <a href="#" class="w-9 h-9 rounded-full bg-white/5 hover:bg-red-600 flex items-center justify-center text-gray-500 hover:text-white transition-all">
+                        <i class="fa-brands fa-facebook-f text-xs"></i>
+                    </a>
+                    <a href="#" class="w-9 h-9 rounded-full bg-white/5 hover:bg-red-600 flex items-center justify-center text-gray-500 hover:text-white transition-all">
+                        <i class="fa-brands fa-instagram text-xs"></i>
+                    </a>
+                    <a href="#" class="w-9 h-9 rounded-full bg-white/5 hover:bg-red-600 flex items-center justify-center text-gray-500 hover:text-white transition-all">
+                        <i class="fa-brands fa-google text-xs"></i>
+                    </a>
+                    <a href="#" class="w-9 h-9 rounded-full bg-white/5 hover:bg-red-600 flex items-center justify-center text-gray-500 hover:text-white transition-all">
+                        <i class="fa-brands fa-youtube text-xs"></i>
+                    </a>
+                </div>
+            </div>
+            <!-- Bottom row -->
+            <div class="border-t border-white/5 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-gray-600 text-sm">&copy; 2025 Precision Collision Center. All rights reserved.</p>
+                <div class="flex items-center space-x-6">
+                    <a href="#" class="text-gray-600 hover:text-gray-400 text-sm transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-gray-600 hover:text-gray-400 text-sm transition-colors">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== MOBILE EMERGENCY BAR ========== -->
+    <div class="fixed bottom-0 left-0 right-0 lg:hidden z-50 bg-red-600 shadow-[0_-4px_20px_rgba(0,0,0,0.3)]">
+        <div class="flex">
+            <a href="tel:+15553214567" class="flex-1 flex items-center justify-center py-3.5 space-x-2 text-white font-bold text-sm border-r border-red-700">
+                <i class="fa-solid fa-phone"></i>
+                <span>Call Now</span>
+            </a>
+            <a href="#contact" class="flex-1 flex items-center justify-center py-3.5 space-x-2 text-white font-bold text-sm">
+                <i class="fa-solid fa-file-invoice"></i>
+                <span>Free Estimate</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- ========== SCRIPTS ========== -->
+    <script>
+        // Mobile menu
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = menuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-xmark');
+        });
+        mobileMenu.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuBtn.querySelector('i').classList.add('fa-bars');
+                menuBtn.querySelector('i').classList.remove('fa-xmark');
+            });
+        });
+
+        // Header background on scroll
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 80) {
+                header.classList.add('bg-slate-950/95', 'backdrop-blur-xl', 'border-b', 'border-white/5');
+            } else {
+                header.classList.remove('bg-slate-950/95', 'backdrop-blur-xl', 'border-b', 'border-white/5');
+            }
+        });
+
+        // Horizontal scroll buttons
+        const track = document.getElementById('services-track');
+        document.getElementById('scroll-left').addEventListener('click', () => { track.scrollBy({ left: -360, behavior: 'smooth' }); });
+        document.getElementById('scroll-right').addEventListener('click', () => { track.scrollBy({ left: 360, behavior: 'smooth' }); });
+
+        // Before/After slider
+        const baContainer = document.getElementById('ba-slider');
+        const baAfter = document.getElementById('ba-after');
+        const baHandle = document.getElementById('ba-handle');
+        const baAfterImg = document.getElementById('ba-after-img');
+        let isDragging = false;
+
+        function moveSlider(x) {
+            const rect = baContainer.getBoundingClientRect();
+            let pos = (x - rect.left) / rect.width;
+            pos = Math.max(0.05, Math.min(0.95, pos));
+            baAfter.style.width = (pos * 100) + '%';
+            baHandle.style.left = (pos * 100) + '%';
+            baAfterImg.style.width = (rect.width) + 'px';
+        }
+
+        baContainer.addEventListener('mousedown', (e) => { isDragging = true; moveSlider(e.clientX); });
+        window.addEventListener('mousemove', (e) => { if (isDragging) moveSlider(e.clientX); });
+        window.addEventListener('mouseup', () => { isDragging = false; });
+        baContainer.addEventListener('touchstart', (e) => { isDragging = true; moveSlider(e.touches[0].clientX); });
+        window.addEventListener('touchmove', (e) => { if (isDragging) moveSlider(e.touches[0].clientX); });
+        window.addEventListener('touchend', () => { isDragging = false; });
+
+        // Testimonial carousel
+        const slides = document.querySelectorAll('.testimonial-slide');
+        const dots = document.querySelectorAll('#testimonial-dots button');
+        let currentSlide = 0;
+
+        function showSlide(n) {
+            slides.forEach(s => s.classList.remove('active'));
+            dots.forEach(d => { d.classList.remove('bg-red-600'); d.classList.add('bg-white/20'); });
+            currentSlide = (n + slides.length) % slides.length;
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('bg-red-600');
+            dots[currentSlide].classList.remove('bg-white/20');
+        }
+
+        document.getElementById('prev-testimonial').addEventListener('click', () => showSlide(currentSlide - 1));
+        document.getElementById('next-testimonial').addEventListener('click', () => showSlide(currentSlide + 1));
+        dots.forEach((dot, i) => dot.addEventListener('click', () => showSlide(i)));
+
+        // Auto-advance testimonials
+        setInterval(() => showSlide(currentSlide + 1), 6000);
+    </script>
+
+</body>
+</html>

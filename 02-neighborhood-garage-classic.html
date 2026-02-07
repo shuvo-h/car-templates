@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hometown Garage — Your Neighborhood Auto Repair Shop</title>
+    <meta name="description" content="Family-owned auto repair shop serving our community since 1998. Honest work, fair prices, and neighbors you can trust. Stop by or call today.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0fdf0',
+                            100: '#dcfcdc',
+                            200: '#bbf7bb',
+                            300: '#86ef86',
+                            400: '#4ade4a',
+                            500: '#22c522',
+                            600: '#16a316',
+                            700: '#158015',
+                            800: '#166516',
+                            900: '#1a3c1a',
+                            950: '#0a1f0a',
+                        },
+                        warm: {
+                            50: '#fdfaf5',
+                            100: '#faf3e8',
+                            200: '#f5e6cc',
+                            300: '#e8cfa3',
+                            400: '#d4a96e',
+                            500: '#c4904a',
+                            600: '#b67a3a',
+                            700: '#976131',
+                            800: '#7b4f2d',
+                            900: '#654228',
+                        },
+                        cream: '#faf8f4',
+                        rust: {
+                            500: '#c0392b',
+                            600: '#a93226',
+                        }
+                    },
+                    fontFamily: {
+                        heading: ['"DM Serif Display"', 'Georgia', 'serif'],
+                        sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        .hero-overlay { background: linear-gradient(to right, rgba(10,31,10,0.93) 0%, rgba(26,60,26,0.82) 45%, rgba(10,31,10,0.55) 100%); }
+        .service-card { transition: all 0.3s ease; }
+        .service-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(26,60,26,0.12); }
+        .team-card:hover img { transform: scale(1.05); }
+        .team-card img { transition: transform 0.4s ease; }
+        .gallery-item:hover img { transform: scale(1.06); }
+        .gallery-item img { transition: transform 0.5s ease; }
+        .divider-leaf::after { content: ''; display: block; width: 50px; height: 3px; background: #c4904a; margin: 16px auto 0; border-radius: 2px; }
+    </style>
+</head>
+<body class="font-sans text-gray-700 antialiased bg-cream">
+
+    <!-- ========== TOP BAR ========== -->
+    <div class="bg-primary-900 text-white py-2.5 hidden sm:block">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between text-sm">
+            <div class="flex items-center space-x-6">
+                <span class="flex items-center space-x-2">
+                    <i class="fa-solid fa-clock text-warm-400 text-xs"></i>
+                    <span class="text-gray-300">Mon-Fri: 7:30am – 6pm &bull; Sat: 8am – 3pm</span>
+                </span>
+                <span class="flex items-center space-x-2">
+                    <i class="fa-solid fa-location-dot text-warm-400 text-xs"></i>
+                    <span class="text-gray-300">456 Oak Street, Maplewood, ST 67890</span>
+                </span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="#" class="text-gray-300 hover:text-white transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#" class="text-gray-300 hover:text-white transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="text-gray-300 hover:text-white transition-colors"><i class="fa-brands fa-google"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== HEADER / NAVIGATION ========== -->
+    <header class="sticky top-0 z-50 bg-white/97 backdrop-blur-md shadow-sm border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-primary-900 rounded-full flex items-center justify-center border-2 border-warm-400">
+                        <i class="fa-solid fa-screwdriver-wrench text-warm-400 text-lg"></i>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="font-heading text-2xl text-primary-900 block">Hometown</span>
+                        <span class="text-xs font-semibold text-warm-500 uppercase tracking-[0.2em]">Garage</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden lg:flex items-center space-x-8">
+                    <a href="#home" class="text-sm font-semibold text-primary-900 hover:text-warm-500 transition-colors">Home</a>
+                    <a href="#services" class="text-sm font-semibold text-gray-500 hover:text-warm-500 transition-colors">Services</a>
+                    <a href="#about" class="text-sm font-semibold text-gray-500 hover:text-warm-500 transition-colors">Our Story</a>
+                    <a href="#team" class="text-sm font-semibold text-gray-500 hover:text-warm-500 transition-colors">Our Team</a>
+                    <a href="#reviews" class="text-sm font-semibold text-gray-500 hover:text-warm-500 transition-colors">Reviews</a>
+                    <a href="#contact" class="text-sm font-semibold text-gray-500 hover:text-warm-500 transition-colors">Contact</a>
+                </nav>
+
+                <!-- CTA -->
+                <div class="hidden lg:flex items-center space-x-5">
+                    <a href="tel:+15559876543" class="flex items-center space-x-2">
+                        <i class="fa-solid fa-phone text-warm-500"></i>
+                        <span class="text-sm font-bold text-primary-900">(555) 987-6543</span>
+                    </a>
+                    <a href="#contact" class="bg-primary-900 hover:bg-primary-950 text-white px-6 py-2.5 rounded-full text-sm font-bold transition-all">
+                        Schedule Visit
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="lg:hidden p-2 text-primary-900">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t">
+            <div class="px-4 py-4 space-y-3">
+                <a href="#home" class="block py-2 text-sm font-semibold text-primary-900">Home</a>
+                <a href="#services" class="block py-2 text-sm font-semibold text-gray-500">Services</a>
+                <a href="#about" class="block py-2 text-sm font-semibold text-gray-500">Our Story</a>
+                <a href="#team" class="block py-2 text-sm font-semibold text-gray-500">Our Team</a>
+                <a href="#reviews" class="block py-2 text-sm font-semibold text-gray-500">Reviews</a>
+                <a href="#contact" class="block py-2 text-sm font-semibold text-gray-500">Contact</a>
+                <div class="pt-3 border-t">
+                    <a href="tel:+15559876543" class="flex items-center space-x-2 py-2">
+                        <i class="fa-solid fa-phone text-warm-500"></i>
+                        <span class="text-sm font-bold text-primary-900">(555) 987-6543</span>
+                    </a>
+                    <a href="#contact" class="block mt-2 bg-primary-900 text-white text-center px-6 py-3 rounded-full text-sm font-bold">
+                        Schedule Visit
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section id="home" class="relative min-h-[88vh] flex items-center">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=1920&q=80"
+                 alt="Family-owned neighborhood garage" class="w-full h-full object-cover">
+            <div class="hero-overlay absolute inset-0"></div>
+        </div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-28">
+            <div class="max-w-2xl">
+                <div class="inline-flex items-center space-x-2 bg-warm-400/20 border border-warm-400/40 rounded-full px-5 py-2 mb-8">
+                    <i class="fa-solid fa-heart text-warm-400 text-xs"></i>
+                    <span class="text-warm-200 text-sm font-medium">Family-Owned Since 1998</span>
+                </div>
+                <h1 class="font-heading text-4xl sm:text-5xl lg:text-[3.5rem] text-white leading-[1.15] mb-6">
+                    Your Neighbors Who Fix Cars Right
+                </h1>
+                <p class="text-lg text-gray-300 leading-relaxed mb-10 max-w-xl">
+                    We're not a big chain — we're your neighbors. Honest advice, fair prices, and the kind of care you'd give your own family's car. That's the Hometown difference.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#contact" class="inline-flex items-center justify-center space-x-2 bg-warm-500 hover:bg-warm-600 text-white px-8 py-4 rounded-full text-base font-bold transition-all shadow-lg shadow-warm-500/30">
+                        <i class="fa-regular fa-calendar"></i>
+                        <span>Schedule a Visit</span>
+                    </a>
+                    <a href="tel:+15559876543" class="inline-flex items-center justify-center space-x-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/25 text-white px-8 py-4 rounded-full text-base font-bold transition-all">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>(555) 987-6543</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- Bottom wave -->
+        <div class="absolute bottom-0 left-0 right-0">
+            <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full">
+                <path d="M0 60L1440 60L1440 30C1440 30 1200 0 720 0C240 0 0 30 0 30L0 60Z" fill="#faf8f4"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ========== WELCOME / TRUST STRIP ========== -->
+    <section class="py-12 bg-cream">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div class="flex flex-col items-center">
+                    <div class="w-14 h-14 bg-primary-50 rounded-full flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-handshake text-primary-900 text-xl"></i>
+                    </div>
+                    <span class="text-sm font-bold text-primary-900">Honest Service</span>
+                    <span class="text-xs text-gray-400 mt-1">No upselling, ever</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-14 h-14 bg-primary-50 rounded-full flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-users text-primary-900 text-xl"></i>
+                    </div>
+                    <span class="text-sm font-bold text-primary-900">Family-Owned</span>
+                    <span class="text-xs text-gray-400 mt-1">3 generations strong</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-14 h-14 bg-primary-50 rounded-full flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-dollar-sign text-primary-900 text-xl"></i>
+                    </div>
+                    <span class="text-sm font-bold text-primary-900">Fair Prices</span>
+                    <span class="text-xs text-gray-400 mt-1">Upfront estimates</span>
+                </div>
+                <div class="flex flex-col items-center">
+                    <div class="w-14 h-14 bg-primary-50 rounded-full flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-shield-halved text-primary-900 text-xl"></i>
+                    </div>
+                    <span class="text-sm font-bold text-primary-900">2-Year Warranty</span>
+                    <span class="text-xs text-gray-400 mt-1">On all repairs</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SERVICES ========== -->
+    <section id="services" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="inline-block text-warm-500 font-bold text-sm uppercase tracking-widest mb-3">What We Do</span>
+                <h2 class="font-heading text-3xl sm:text-4xl text-primary-900 mb-4 divider-leaf">Services Your Car Needs</h2>
+                <p class="text-gray-500 text-lg mt-8">Everything from a simple oil change to major engine work. We treat every car like it's our own.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Service 1 -->
+                <div class="service-card bg-cream rounded-2xl p-7 border border-warm-100 group">
+                    <div class="flex items-start space-x-5">
+                        <div class="w-14 h-14 bg-primary-900 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-oil-can text-warm-400 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-primary-900 mb-2">Oil Changes</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed">Quick and thorough oil changes using quality filters. Conventional, blend, or full synthetic.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card bg-cream rounded-2xl p-7 border border-warm-100 group">
+                    <div class="flex items-start space-x-5">
+                        <div class="w-14 h-14 bg-primary-900 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-compact-disc text-warm-400 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-primary-900 mb-2">Brakes & Rotors</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed">Pads, rotors, calipers, and brake fluid service. We'll keep you stopping safely.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card bg-cream rounded-2xl p-7 border border-warm-100 group">
+                    <div class="flex items-start space-x-5">
+                        <div class="w-14 h-14 bg-primary-900 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-car-battery text-warm-400 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-primary-900 mb-2">Engine & Diagnostics</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed">Check engine light? We'll find the real problem — not just guess. Full computer diagnostics.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card bg-cream rounded-2xl p-7 border border-warm-100 group">
+                    <div class="flex items-start space-x-5">
+                        <div class="w-14 h-14 bg-primary-900 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-snowflake text-warm-400 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-primary-900 mb-2">AC & Heating</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed">Stay comfortable year-round. AC recharge, compressor work, and heater core service.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card bg-cream rounded-2xl p-7 border border-warm-100 group">
+                    <div class="flex items-start space-x-5">
+                        <div class="w-14 h-14 bg-primary-900 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-circle-dot text-warm-400 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-primary-900 mb-2">Tires & Alignment</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed">New tires, rotations, balancing, and precision alignment. We carry all major brands.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="service-card bg-cream rounded-2xl p-7 border border-warm-100 group">
+                    <div class="flex items-start space-x-5">
+                        <div class="w-14 h-14 bg-primary-900 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-gears text-warm-400 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-primary-900 mb-2">Transmission</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed">Fluid changes, clutch repair, and full transmission rebuilds. Manual and automatic.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 7 -->
+                <div class="service-card bg-cream rounded-2xl p-7 border border-warm-100 group">
+                    <div class="flex items-start space-x-5">
+                        <div class="w-14 h-14 bg-primary-900 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-bolt text-warm-400 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-primary-900 mb-2">Electrical & Battery</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed">Battery tests, alternator, starters, and wiring repairs. We'll get your lights back on.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 8 -->
+                <div class="service-card bg-cream rounded-2xl p-7 border border-warm-100 group">
+                    <div class="flex items-start space-x-5">
+                        <div class="w-14 h-14 bg-primary-900 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-car text-warm-400 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-primary-900 mb-2">Suspension & Steering</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed">Shocks, struts, ball joints, and tie rods. Smooth ride, safe handling, guaranteed.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 9 -->
+                <div class="service-card bg-cream rounded-2xl p-7 border border-warm-100 group">
+                    <div class="flex items-start space-x-5">
+                        <div class="w-14 h-14 bg-primary-900 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-clipboard-check text-warm-400 text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold text-primary-900 mb-2">State Inspections</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed">Official state safety and emissions inspections. Quick turnaround, no appointment needed.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== OUR STORY / ABOUT ========== -->
+    <section id="about" class="py-20 lg:py-28 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <!-- Image Side -->
+                <div class="relative">
+                    <img src="https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?auto=format&fit=crop&w=800&q=80"
+                         alt="Our family-run garage" class="rounded-3xl shadow-xl w-full h-[500px] object-cover">
+                    <!-- Floating quote -->
+                    <div class="absolute -bottom-6 left-6 right-6 sm:left-auto sm:-right-6 sm:w-72 bg-white rounded-2xl p-6 shadow-xl border border-warm-100">
+                        <i class="fa-solid fa-quote-left text-warm-400 text-2xl mb-3 block"></i>
+                        <p class="text-primary-900 text-sm font-medium italic leading-relaxed">"We treat every car like it belongs to family — because in this neighborhood, it does."</p>
+                        <p class="text-warm-500 text-xs font-bold mt-3">— Bob Mitchell, Founder</p>
+                    </div>
+                </div>
+
+                <!-- Content Side -->
+                <div class="lg:pl-4">
+                    <span class="inline-block text-warm-500 font-bold text-sm uppercase tracking-widest mb-3">Our Story</span>
+                    <h2 class="font-heading text-3xl sm:text-4xl text-primary-900 mb-6 leading-tight">Three Generations of Honest Auto Care</h2>
+                    <p class="text-gray-600 text-lg leading-relaxed mb-5">
+                        When Bob Mitchell opened this garage in 1998, he had one bay, one toolbox, and one promise: treat every customer like a neighbor. Because they are.
+                    </p>
+                    <p class="text-gray-500 leading-relaxed mb-5">
+                        Today, Bob's son Mike runs the shop with the same values. We've grown to a 6-bay facility with a team of certified technicians, but we still greet every customer by name, explain every repair in plain English, and never sell you something you don't need.
+                    </p>
+                    <p class="text-gray-500 leading-relaxed mb-8">
+                        This isn't just our business — it's our community. We sponsor the little league team, host the annual car show, and we'll still jump-start your battery in the parking lot for free. That's just what neighbors do.
+                    </p>
+
+                    <!-- Highlights -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-check-circle text-primary-700"></i>
+                            <span class="text-sm font-semibold text-primary-900">ASE Certified Team</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-check-circle text-primary-700"></i>
+                            <span class="text-sm font-semibold text-primary-900">Family-Owned</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-check-circle text-primary-700"></i>
+                            <span class="text-sm font-semibold text-primary-900">26+ Years Serving</span>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <i class="fa-solid fa-check-circle text-primary-700"></i>
+                            <span class="text-sm font-semibold text-primary-900">All Makes & Models</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== MEET THE TEAM ========== -->
+    <section id="team" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="inline-block text-warm-500 font-bold text-sm uppercase tracking-widest mb-3">Our Team</span>
+                <h2 class="font-heading text-3xl sm:text-4xl text-primary-900 mb-4 divider-leaf">The Folks Who Fix Your Car</h2>
+                <p class="text-gray-500 text-lg mt-8">Real people who care about your car and your safety. Come say hello.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Team 1 -->
+                <div class="team-card text-center group">
+                    <div class="overflow-hidden rounded-2xl mb-5 h-72 bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=400&q=80"
+                             alt="Bob Mitchell" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-primary-900 text-base">Bob Mitchell</h4>
+                    <p class="text-warm-500 text-sm font-medium">Founder</p>
+                    <p class="text-gray-400 text-xs mt-2">Started this shop from one bay and a dream. Still turns wrenches on Saturdays.</p>
+                </div>
+
+                <!-- Team 2 -->
+                <div class="team-card text-center group">
+                    <div class="overflow-hidden rounded-2xl mb-5 h-72 bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80"
+                             alt="Mike Mitchell" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-primary-900 text-base">Mike Mitchell</h4>
+                    <p class="text-warm-500 text-sm font-medium">Shop Manager & Lead Tech</p>
+                    <p class="text-gray-400 text-xs mt-2">ASE Master Certified. 18 years of experience across all makes and models.</p>
+                </div>
+
+                <!-- Team 3 -->
+                <div class="team-card text-center group">
+                    <div class="overflow-hidden rounded-2xl mb-5 h-72 bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80"
+                             alt="Carlos Rivera" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-primary-900 text-base">Carlos Rivera</h4>
+                    <p class="text-warm-500 text-sm font-medium">Senior Technician</p>
+                    <p class="text-gray-400 text-xs mt-2">Diagnostics specialist. If your car has a mystery problem, Carlos will find it.</p>
+                </div>
+
+                <!-- Team 4 -->
+                <div class="team-card text-center group">
+                    <div class="overflow-hidden rounded-2xl mb-5 h-72 bg-gray-100">
+                        <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=400&q=80"
+                             alt="Sarah Chen" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-primary-900 text-base">Sarah Chen</h4>
+                    <p class="text-warm-500 text-sm font-medium">Service Advisor</p>
+                    <p class="text-gray-400 text-xs mt-2">Your first point of contact. She'll explain everything in plain English, no jargon.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== COMMUNITY BANNER ========== -->
+    <section class="py-16 bg-primary-900 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10">
+            <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1920&q=80"
+                 alt="" class="w-full h-full object-cover">
+        </div>
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <i class="fa-solid fa-heart text-warm-400 text-3xl mb-6"></i>
+            <h2 class="font-heading text-3xl sm:text-4xl text-white mb-4">More Than a Garage — We're Part of the Community</h2>
+            <p class="text-gray-300 text-lg max-w-2xl mx-auto mb-8">
+                From sponsoring the local little league to hosting our annual charity car show, we believe in giving back to the neighborhood that's given us so much.
+            </p>
+            <div class="flex flex-wrap justify-center gap-8 text-center">
+                <div>
+                    <div class="text-3xl font-black text-warm-400">26+</div>
+                    <div class="text-sm text-gray-400 mt-1">Years in Business</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-black text-warm-400">20K+</div>
+                    <div class="text-sm text-gray-400 mt-1">Happy Neighbors</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-black text-warm-400">4.9</div>
+                    <div class="text-sm text-gray-400 mt-1">Google Rating</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-black text-warm-400">100%</div>
+                    <div class="text-sm text-gray-400 mt-1">Honest Advice</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== REVIEWS / TESTIMONIALS ========== -->
+    <section id="reviews" class="py-20 lg:py-28 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="inline-block text-warm-500 font-bold text-sm uppercase tracking-widest mb-3">Reviews</span>
+                <h2 class="font-heading text-3xl sm:text-4xl text-primary-900 mb-4 divider-leaf">Hear From Our Neighbors</h2>
+                <p class="text-gray-500 text-lg mt-8">We've been lucky to earn the trust of this community. Here's what they have to say.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Review 1 -->
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-warm-100 relative">
+                    <i class="fa-solid fa-quote-left text-warm-200 text-3xl absolute top-6 right-6"></i>
+                    <div class="flex text-warm-500 text-sm mb-5 space-x-0.5">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        "I've been going to Hometown Garage for 12 years. When my daughter got her first car, there was no question where we'd take it. Mike and the guys are like family to us."
+                    </p>
+                    <div class="flex items-center space-x-4 pt-5 border-t border-gray-100">
+                        <div class="w-11 h-11 rounded-full bg-primary-100 flex items-center justify-center">
+                            <span class="text-primary-900 font-bold text-sm">LH</span>
+                        </div>
+                        <div>
+                            <div class="font-bold text-primary-900 text-sm">Linda Harrison</div>
+                            <div class="text-gray-400 text-xs">Maplewood resident, 12-year customer</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 2 -->
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-warm-100 relative">
+                    <i class="fa-solid fa-quote-left text-warm-200 text-3xl absolute top-6 right-6"></i>
+                    <div class="flex text-warm-500 text-sm mb-5 space-x-0.5">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        "Another shop told me I needed $2,000 in repairs. Took it to Hometown for a second opinion — turned out it was a $150 fix. These guys are the real deal. Honest as they come."
+                    </p>
+                    <div class="flex items-center space-x-4 pt-5 border-t border-gray-100">
+                        <div class="w-11 h-11 rounded-full bg-primary-100 flex items-center justify-center">
+                            <span class="text-primary-900 font-bold text-sm">TK</span>
+                        </div>
+                        <div>
+                            <div class="font-bold text-primary-900 text-sm">Tom Kowalski</div>
+                            <div class="text-gray-400 text-xs">2021 Chevy Equinox</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Review 3 -->
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-warm-100 relative">
+                    <i class="fa-solid fa-quote-left text-warm-200 text-3xl absolute top-6 right-6"></i>
+                    <div class="flex text-warm-500 text-sm mb-5 space-x-0.5">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-gray-600 leading-relaxed mb-6">
+                        "My car broke down on a Saturday morning and they fit me in right away. Had me back on the road by lunch. And they gave my kids lollipops in the waiting area. The little things matter!"
+                    </p>
+                    <div class="flex items-center space-x-4 pt-5 border-t border-gray-100">
+                        <div class="w-11 h-11 rounded-full bg-primary-100 flex items-center justify-center">
+                            <span class="text-primary-900 font-bold text-sm">JP</span>
+                        </div>
+                        <div>
+                            <div class="font-bold text-primary-900 text-sm">Jenny Park</div>
+                            <div class="text-gray-400 text-xs">2019 Honda Odyssey</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="#" class="inline-flex items-center space-x-2 text-primary-900 hover:text-warm-500 font-bold text-sm transition-colors">
+                    <i class="fa-brands fa-google text-lg"></i>
+                    <span>Read All 350+ Google Reviews</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== GALLERY ========== -->
+    <section class="py-20 lg:py-28 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="inline-block text-warm-500 font-bold text-sm uppercase tracking-widest mb-3">Our Shop</span>
+                <h2 class="font-heading text-3xl sm:text-4xl text-primary-900 mb-4 divider-leaf">A Look Inside</h2>
+                <p class="text-gray-500 text-lg mt-8">Clean, organized, and equipped with the latest tools. Come see for yourself.</p>
+            </div>
+
+            <div class="grid grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="gallery-item rounded-2xl overflow-hidden h-56 lg:h-72">
+                    <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=600&q=80"
+                         alt="Garage interior" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item rounded-2xl overflow-hidden h-56 lg:h-72">
+                    <img src="https://images.unsplash.com/photo-1625047509248-ec889cbff17f?auto=format&fit=crop&w=600&q=80"
+                         alt="Mechanic at work" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item rounded-2xl overflow-hidden h-56 lg:h-72">
+                    <img src="https://images.unsplash.com/photo-1530046339160-ce3e530c7d2f?auto=format&fit=crop&w=600&q=80"
+                         alt="Brake repair work" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item rounded-2xl overflow-hidden h-56 lg:h-72">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85f82e?auto=format&fit=crop&w=600&q=80"
+                         alt="Diagnostic tools" class="w-full h-full object-cover">
+                </div>
+                <div class="gallery-item rounded-2xl overflow-hidden h-56 lg:h-72 col-span-2 lg:col-span-2">
+                    <img src="https://images.unsplash.com/photo-1632823471565-1ecdf5c6d7b6?auto=format&fit=crop&w=1000&q=80"
+                         alt="Full shop view" class="w-full h-full object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CONTACT / LOCATION ========== -->
+    <section id="contact" class="py-20 lg:py-28 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="inline-block text-warm-500 font-bold text-sm uppercase tracking-widest mb-3">Get In Touch</span>
+                <h2 class="font-heading text-3xl sm:text-4xl text-primary-900 mb-4 divider-leaf">Stop By or Give Us a Call</h2>
+                <p class="text-gray-500 text-lg mt-8">We're just around the corner. Walk-ins welcome, or schedule ahead if you prefer.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-5 gap-10">
+                <!-- Contact Form -->
+                <div class="lg:col-span-3 bg-white rounded-2xl p-8 sm:p-10 shadow-sm border border-warm-100">
+                    <h3 class="font-heading text-xl text-primary-900 mb-6">Schedule Your Visit</h3>
+                    <form class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Your Name</label>
+                                <input type="text" placeholder="John Smith" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-cream focus:border-primary-700 focus:ring-2 focus:ring-primary-700/10 outline-none transition-all text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Phone</label>
+                                <input type="tel" placeholder="(555) 000-0000" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-cream focus:border-primary-700 focus:ring-2 focus:ring-primary-700/10 outline-none transition-all text-sm">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Email</label>
+                            <input type="email" placeholder="john@example.com" class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-cream focus:border-primary-700 focus:ring-2 focus:ring-primary-700/10 outline-none transition-all text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">What Do You Need?</label>
+                            <select class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-cream focus:border-primary-700 focus:ring-2 focus:ring-primary-700/10 outline-none transition-all text-sm text-gray-500">
+                                <option value="">Select a service...</option>
+                                <option>Oil Change</option>
+                                <option>Brake Repair</option>
+                                <option>Engine / Check Engine Light</option>
+                                <option>AC / Heating</option>
+                                <option>Tires & Alignment</option>
+                                <option>Transmission</option>
+                                <option>Electrical / Battery</option>
+                                <option>State Inspection</option>
+                                <option>General Checkup</option>
+                                <option>Something Else</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Tell Us More</label>
+                            <textarea rows="4" placeholder="Describe the issue or let us know your vehicle year, make, and model..." class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-cream focus:border-primary-700 focus:ring-2 focus:ring-primary-700/10 outline-none transition-all text-sm resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-primary-900 hover:bg-primary-950 text-white py-3.5 rounded-full text-sm font-bold transition-all">
+                            Send Request
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Sidebar Info -->
+                <div class="lg:col-span-2 space-y-6">
+                    <div class="bg-white rounded-2xl p-7 shadow-sm border border-warm-100">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="w-11 h-11 bg-primary-900 rounded-full flex items-center justify-center">
+                                <i class="fa-solid fa-location-dot text-warm-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-primary-900 text-sm">Our Address</h4>
+                                <p class="text-gray-500 text-sm">456 Oak Street<br>Maplewood, ST 67890</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-7 shadow-sm border border-warm-100">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="w-11 h-11 bg-primary-900 rounded-full flex items-center justify-center">
+                                <i class="fa-solid fa-phone text-warm-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-primary-900 text-sm">Call Us</h4>
+                                <p class="text-gray-500 text-sm">(555) 987-6543</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-7 shadow-sm border border-warm-100">
+                        <div class="flex items-center space-x-4 mb-4">
+                            <div class="w-11 h-11 bg-primary-900 rounded-full flex items-center justify-center">
+                                <i class="fa-solid fa-clock text-warm-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-primary-900 text-sm">Hours</h4>
+                                <div class="text-gray-500 text-sm space-y-1 mt-1">
+                                    <div class="flex justify-between">
+                                        <span>Mon – Fri</span>
+                                        <span class="font-semibold text-primary-900 ml-4">7:30am – 6pm</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span>Saturday</span>
+                                        <span class="font-semibold text-primary-900 ml-4">8am – 3pm</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span>Sunday</span>
+                                        <span class="font-semibold text-rust-500 ml-4">Closed</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-7 shadow-sm border border-warm-100">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-11 h-11 bg-primary-900 rounded-full flex items-center justify-center">
+                                <i class="fa-solid fa-envelope text-warm-400"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-primary-900 text-sm">Email</h4>
+                                <p class="text-gray-500 text-sm">hello@hometowngarage.com</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map -->
+                    <div class="rounded-2xl overflow-hidden h-48 border border-warm-100">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3024.2422614594796!2d-74.00601548459414!3d40.71277577933185!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25a22a3bda30d%3A0xb89d1fe6bc499443!2sDowntown%20Conference%20Center!5e0!3m2!1sen!2sus!4v1616516329025!5m2!1sen!2sus"
+                            class="w-full h-full border-0"
+                            allowfullscreen=""
+                            loading="lazy"
+                            title="Shop location">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="bg-primary-950 text-white pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 bg-warm-500 rounded-full flex items-center justify-center">
+                            <i class="fa-solid fa-screwdriver-wrench text-white text-sm"></i>
+                        </div>
+                        <div class="leading-tight">
+                            <span class="font-heading text-xl text-white block">Hometown</span>
+                            <span class="text-[10px] font-semibold text-warm-400 uppercase tracking-[0.2em]">Garage</span>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                        Your neighborhood auto repair shop since 1998. Family-owned, community-trusted, and always honest.
+                    </p>
+                    <div class="flex space-x-3">
+                        <a href="#" class="w-10 h-10 bg-white/10 hover:bg-warm-500 rounded-full flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-facebook-f text-sm"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 hover:bg-warm-500 rounded-full flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-instagram text-sm"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 hover:bg-warm-500 rounded-full flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-google text-sm"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-white/10 hover:bg-warm-500 rounded-full flex items-center justify-center transition-colors">
+                            <i class="fa-brands fa-nextdoor text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider mb-6">Services</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-warm-400 text-sm transition-colors">Oil Changes</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-warm-400 text-sm transition-colors">Brakes & Rotors</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-warm-400 text-sm transition-colors">Engine & Diagnostics</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-warm-400 text-sm transition-colors">Tires & Alignment</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-warm-400 text-sm transition-colors">AC & Heating</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-warm-400 text-sm transition-colors">State Inspections</a></li>
+                    </ul>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#home" class="text-gray-400 hover:text-warm-400 text-sm transition-colors">Home</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-warm-400 text-sm transition-colors">Our Story</a></li>
+                        <li><a href="#team" class="text-gray-400 hover:text-warm-400 text-sm transition-colors">Our Team</a></li>
+                        <li><a href="#reviews" class="text-gray-400 hover:text-warm-400 text-sm transition-colors">Reviews</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-warm-400 text-sm transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h4 class="text-sm font-bold uppercase tracking-wider mb-6">Visit Us</h4>
+                    <ul class="space-y-4">
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-solid fa-location-dot text-warm-400 mt-1 text-sm"></i>
+                            <span class="text-gray-400 text-sm">456 Oak Street<br>Maplewood, ST 67890</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fa-solid fa-phone text-warm-400 text-sm"></i>
+                            <a href="tel:+15559876543" class="text-gray-400 hover:text-warm-400 text-sm transition-colors">(555) 987-6543</a>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fa-solid fa-envelope text-warm-400 text-sm"></i>
+                            <a href="mailto:hello@hometowngarage.com" class="text-gray-400 hover:text-warm-400 text-sm transition-colors">hello@hometowngarage.com</a>
+                        </li>
+                        <li class="flex items-start space-x-3">
+                            <i class="fa-solid fa-clock text-warm-400 mt-1 text-sm"></i>
+                            <span class="text-gray-400 text-sm">Mon-Fri: 7:30am – 6pm<br>Sat: 8am – 3pm</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom -->
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <p class="text-gray-500 text-sm">&copy; 2025 Hometown Garage. All rights reserved.</p>
+                <div class="flex items-center space-x-6">
+                    <a href="#" class="text-gray-500 hover:text-gray-300 text-sm transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-gray-500 hover:text-gray-300 text-sm transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== MOBILE STICKY CALL BAR ========== -->
+    <div class="fixed bottom-0 left-0 right-0 bg-primary-900 lg:hidden z-50 shadow-[0_-4px_20px_rgba(0,0,0,0.2)]">
+        <div class="flex">
+            <a href="tel:+15559876543" class="flex-1 flex items-center justify-center py-3.5 space-x-2 text-white font-bold text-sm border-r border-white/10">
+                <i class="fa-solid fa-phone"></i>
+                <span>Call Us</span>
+            </a>
+            <a href="#contact" class="flex-1 flex items-center justify-center py-3.5 space-x-2 text-warm-400 font-bold text-sm">
+                <i class="fa-regular fa-calendar"></i>
+                <span>Schedule</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- ========== SCRIPTS ========== -->
+    <script>
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = menuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-xmark');
+        });
+        mobileMenu.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                const icon = menuBtn.querySelector('i');
+                icon.classList.add('fa-bars');
+                icon.classList.remove('fa-xmark');
+            });
+        });
+    </script>
+
+</body>
+</html>

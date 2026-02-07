@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mitchell's Garage — Honest Auto Repair in Cedarville</title>
+    <meta name="description" content="Cedarville's trusted auto repair shop since 2001. Honest work, fair prices. Oil changes, brakes, engines, and more. Call or stop by — walk-ins always welcome.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        barn: { 500: '#9a3412', 600: '#7c2d12', 700: '#6c2710' },
+                        denim: { 500: '#1e40af', 600: '#1e3a8a', 700: '#1a2f6d', 800: '#172554', 900: '#0f1a3e' },
+                        wheat: { 50: '#fefcf8', 100: '#fdf8ef', 200: '#f9edd8' },
+                    },
+                    fontFamily: {
+                        heading: ['Merriweather', 'Georgia', 'serif'],
+                        body: ['"Source Sans 3"', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+
+        /* Stamp */
+        .stamp {
+            display: inline-flex; align-items: center; justify-content: center;
+            border: 3px solid currentColor; border-radius: 50%; padding: 18px;
+            transform: rotate(-12deg); opacity: 0.9;
+        }
+        .stamp-inner {
+            border: 2px dashed currentColor; border-radius: 50%; padding: 14px 18px;
+            text-align: center; line-height: 1.2;
+        }
+
+        /* Accordion */
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.35s ease; padding: 0 24px; }
+        .faq-item.open .faq-answer { max-height: 300px; padding: 0 24px 20px; }
+        .faq-item.open .faq-icon { transform: rotate(45deg); }
+        .faq-icon { transition: transform 0.3s ease; }
+
+        /* Zigzag hover */
+        .zigzag-img { transition: transform 0.5s ease; }
+        .zigzag-img:hover { transform: scale(1.03); }
+
+        /* Thick underline */
+        .thick-underline { background-image: linear-gradient(to right, #9a3412 0%, #9a3412 100%); background-repeat: no-repeat; background-size: 100% 4px; background-position: 0 88%; }
+    </style>
+</head>
+<body class="font-body text-gray-700 bg-wheat-50 antialiased">
+
+    <!-- ========== HEADER — Plain and simple ========== -->
+    <header class="bg-white border-b-2 border-gray-100 sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-5 sm:px-6">
+            <div class="flex items-center justify-between h-[68px]">
+                <!-- Logo -->
+                <a href="#" class="flex items-center space-x-2">
+                    <i class="fa-solid fa-warehouse text-barn-500 text-xl"></i>
+                    <span class="font-heading text-lg font-bold text-gray-900">Mitchell's <span class="text-barn-500">Garage</span></span>
+                </a>
+
+                <!-- Desktop nav -->
+                <nav class="hidden md:flex items-center space-x-6">
+                    <a href="#about" class="text-sm font-semibold text-gray-500 hover:text-barn-500 transition-colors">About</a>
+                    <a href="#services" class="text-sm font-semibold text-gray-500 hover:text-barn-500 transition-colors">Services</a>
+                    <a href="#faq" class="text-sm font-semibold text-gray-500 hover:text-barn-500 transition-colors">FAQ</a>
+                    <a href="#find-us" class="text-sm font-semibold text-gray-500 hover:text-barn-500 transition-colors">Find Us</a>
+                    <a href="tel:+15554321234" class="text-sm font-bold text-gray-900">
+                        <i class="fa-solid fa-phone text-barn-500 mr-1 text-xs"></i>(555) 432-1234
+                    </a>
+                </nav>
+
+                <button id="mobile-menu-btn" class="md:hidden p-2 text-gray-700">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="max-w-4xl mx-auto px-5 py-4 space-y-2">
+                <a href="#about" class="block py-2 text-sm font-semibold text-gray-600">About</a>
+                <a href="#services" class="block py-2 text-sm font-semibold text-gray-600">Services</a>
+                <a href="#faq" class="block py-2 text-sm font-semibold text-gray-600">FAQ</a>
+                <a href="#find-us" class="block py-2 text-sm font-semibold text-gray-600">Find Us</a>
+                <a href="tel:+15554321234" class="block py-2 text-sm font-bold text-barn-500"><i class="fa-solid fa-phone mr-1"></i>(555) 432-1234</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== HERO — Warm photo with personal welcome ========== -->
+    <section class="bg-white">
+        <div class="max-w-4xl mx-auto px-5 sm:px-6 py-12 sm:py-16">
+            <div class="rounded-2xl overflow-hidden relative">
+                <img src="https://images.unsplash.com/photo-1517524008697-84bbe3c3fd98?auto=format&fit=crop&w=1200&q=80"
+                     alt="Mitchell's Garage — our shop front" class="w-full h-[300px] sm:h-[420px] object-cover">
+            </div>
+            <div class="mt-10 max-w-2xl">
+                <div class="flex items-center space-x-3 mb-6">
+                    <div class="h-1 w-10 bg-barn-500 rounded-full"></div>
+                    <span class="text-barn-500 text-sm font-bold uppercase tracking-wider">Cedarville's Trusted Shop Since 2001</span>
+                </div>
+                <h1 class="font-heading text-3xl sm:text-4xl font-black text-gray-900 leading-snug mb-5">
+                    Good people fixing cars the <span class="thick-underline">right way</span>.
+                </h1>
+                <p class="text-lg text-gray-500 leading-relaxed mb-8">
+                    Hey there. I'm Dale Mitchell. This is my shop. We've been taking care of cars and trucks in Cedarville for over 20 years. No fancy gimmicks — just honest work at a fair price. Walk-ins welcome, or give us a call.
+                </p>
+                <div class="flex flex-wrap gap-3">
+                    <a href="tel:+15554321234" class="inline-flex items-center space-x-2 bg-barn-500 hover:bg-barn-600 text-white px-6 py-3 rounded-lg text-sm font-bold transition-all">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>Call (555) 432-1234</span>
+                    </a>
+                    <a href="#find-us" class="inline-flex items-center space-x-2 border-2 border-gray-200 hover:border-gray-300 text-gray-700 px-6 py-3 rounded-lg text-sm font-bold transition-all">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Get Directions</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TRUST STRIP — Simple horizontal badges ========== -->
+    <section class="border-y-2 border-gray-100 bg-wheat-100 py-8">
+        <div class="max-w-4xl mx-auto px-5 sm:px-6">
+            <div class="flex flex-wrap justify-center gap-x-10 gap-y-4 text-center">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-star text-barn-500"></i>
+                    <span class="text-sm font-bold text-gray-800">4.9 Stars on Google</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-award text-barn-500"></i>
+                    <span class="text-sm font-bold text-gray-800">ASE Certified</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-hand-holding-heart text-barn-500"></i>
+                    <span class="text-sm font-bold text-gray-800">Locally Owned</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-shield-halved text-barn-500"></i>
+                    <span class="text-sm font-bold text-gray-800">2-Year Warranty</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ABOUT — Zigzag row: image left, text right ========== -->
+    <section id="about" class="bg-white py-16 sm:py-24">
+        <div class="max-w-4xl mx-auto px-5 sm:px-6">
+            <div class="flex flex-col md:flex-row gap-10 items-center">
+                <div class="md:w-5/12 flex-shrink-0">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=500&q=80"
+                         alt="Dale Mitchell, shop owner" class="zigzag-img rounded-xl w-full h-[350px] object-cover shadow-lg">
+                </div>
+                <div class="md:w-7/12">
+                    <h2 class="font-heading text-2xl sm:text-3xl font-bold text-gray-900 mb-5">Meet Dale</h2>
+                    <p class="text-gray-500 leading-relaxed mb-4">
+                        I grew up under the hood of my dad's pickup. Started working on cars professionally in '96, and opened this shop in 2001 with nothing but a lift, a toolbox, and a handshake.
+                    </p>
+                    <p class="text-gray-500 leading-relaxed mb-4">
+                        My promise is simple: I'll tell you what's wrong, what it'll cost, and how long it'll take — before I touch a wrench. If it doesn't need fixing, I'll tell you that too.
+                    </p>
+                    <p class="text-gray-500 leading-relaxed">
+                        We work on just about everything — cars, trucks, SUVs, even a few tractors over the years. Domestic, import, old, new. If it's got an engine, we can help.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== INLINE TESTIMONIAL #1 ========== -->
+    <section class="bg-wheat-100 border-y-2 border-gray-100">
+        <div class="max-w-3xl mx-auto px-5 sm:px-6 py-12 text-center">
+            <i class="fa-solid fa-quote-left text-barn-500/20 text-4xl mb-4"></i>
+            <blockquote class="font-heading text-xl sm:text-2xl text-gray-800 italic leading-relaxed mb-5">
+                "Dale told me my car only needed a $40 part when the dealership quoted me $800. That's the kind of honesty you don't find anymore."
+            </blockquote>
+            <div class="text-sm font-bold text-gray-600">— Margaret Thompson, Cedarville</div>
+        </div>
+    </section>
+
+    <!-- ========== SERVICES — Stacked vertical list ========== -->
+    <section id="services" class="bg-white py-16 sm:py-24">
+        <div class="max-w-4xl mx-auto px-5 sm:px-6">
+            <div class="max-w-2xl mb-12">
+                <div class="flex items-center space-x-3 mb-4">
+                    <div class="h-1 w-10 bg-barn-500 rounded-full"></div>
+                    <span class="text-barn-500 text-sm font-bold uppercase tracking-wider">What We Do</span>
+                </div>
+                <h2 class="font-heading text-2xl sm:text-3xl font-bold text-gray-900 mb-3">Straightforward services, no surprises.</h2>
+                <p class="text-gray-500">Everything your vehicle needs — done right, priced fair, explained clearly.</p>
+            </div>
+
+            <!-- Service list — each item is a full-width row -->
+            <div class="divide-y-2 divide-gray-100 border-y-2 border-gray-100">
+                <div class="flex items-center gap-5 py-6 group">
+                    <div class="w-14 h-14 bg-wheat-100 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-barn-500 transition-colors">
+                        <i class="fa-solid fa-oil-can text-barn-500 text-xl group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-heading text-base font-bold text-gray-900">Oil Changes</h3>
+                        <p class="text-gray-400 text-sm mt-0.5">Conventional, synthetic blend, or full synthetic. Filter included.</p>
+                    </div>
+                    <div class="hidden sm:block text-right flex-shrink-0">
+                        <span class="text-barn-500 font-bold text-sm">from $39</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-5 py-6 group">
+                    <div class="w-14 h-14 bg-wheat-100 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-barn-500 transition-colors">
+                        <i class="fa-solid fa-compact-disc text-barn-500 text-xl group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-heading text-base font-bold text-gray-900">Brakes</h3>
+                        <p class="text-gray-400 text-sm mt-0.5">Pads, rotors, calipers, and brake lines. Free brake check with any service.</p>
+                    </div>
+                    <div class="hidden sm:block text-right flex-shrink-0">
+                        <span class="text-barn-500 font-bold text-sm">from $149</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-5 py-6 group">
+                    <div class="w-14 h-14 bg-wheat-100 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-barn-500 transition-colors">
+                        <i class="fa-solid fa-car-battery text-barn-500 text-xl group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-heading text-base font-bold text-gray-900">Engine & Diagnostics</h3>
+                        <p class="text-gray-400 text-sm mt-0.5">Check engine lights, tune-ups, timing belts, head gaskets — the works.</p>
+                    </div>
+                    <div class="hidden sm:block text-right flex-shrink-0">
+                        <span class="text-barn-500 font-bold text-sm">from $85</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-5 py-6 group">
+                    <div class="w-14 h-14 bg-wheat-100 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-barn-500 transition-colors">
+                        <i class="fa-solid fa-circle-dot text-barn-500 text-xl group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-heading text-base font-bold text-gray-900">Tires</h3>
+                        <p class="text-gray-400 text-sm mt-0.5">New tires, rotations, patches, and balancing. We carry all major brands.</p>
+                    </div>
+                    <div class="hidden sm:block text-right flex-shrink-0">
+                        <span class="text-barn-500 font-bold text-sm">call for pricing</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-5 py-6 group">
+                    <div class="w-14 h-14 bg-wheat-100 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-barn-500 transition-colors">
+                        <i class="fa-solid fa-gears text-barn-500 text-xl group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-heading text-base font-bold text-gray-900">Transmission</h3>
+                        <p class="text-gray-400 text-sm mt-0.5">Fluid changes, clutch replacement, and full rebuilds. Manual and automatic.</p>
+                    </div>
+                    <div class="hidden sm:block text-right flex-shrink-0">
+                        <span class="text-barn-500 font-bold text-sm">from $129</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-5 py-6 group">
+                    <div class="w-14 h-14 bg-wheat-100 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-barn-500 transition-colors">
+                        <i class="fa-solid fa-snowflake text-barn-500 text-xl group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-heading text-base font-bold text-gray-900">AC & Heating</h3>
+                        <p class="text-gray-400 text-sm mt-0.5">Recharge, compressor, heater core, blower motor — stay comfortable year round.</p>
+                    </div>
+                    <div class="hidden sm:block text-right flex-shrink-0">
+                        <span class="text-barn-500 font-bold text-sm">from $79</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-5 py-6 group">
+                    <div class="w-14 h-14 bg-wheat-100 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-barn-500 transition-colors">
+                        <i class="fa-solid fa-bolt text-barn-500 text-xl group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-heading text-base font-bold text-gray-900">Electrical & Batteries</h3>
+                        <p class="text-gray-400 text-sm mt-0.5">Starters, alternators, wiring, battery testing and replacement.</p>
+                    </div>
+                    <div class="hidden sm:block text-right flex-shrink-0">
+                        <span class="text-barn-500 font-bold text-sm">from $65</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-5 py-6 group">
+                    <div class="w-14 h-14 bg-wheat-100 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:bg-barn-500 transition-colors">
+                        <i class="fa-solid fa-clipboard-check text-barn-500 text-xl group-hover:text-white transition-colors"></i>
+                    </div>
+                    <div class="flex-1">
+                        <h3 class="font-heading text-base font-bold text-gray-900">State Inspections</h3>
+                        <p class="text-gray-400 text-sm mt-0.5">Safety and emissions inspections. No appointment needed — just drive in.</p>
+                    </div>
+                    <div class="hidden sm:block text-right flex-shrink-0">
+                        <span class="text-barn-500 font-bold text-sm">$25</span>
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-center text-gray-400 text-sm mt-8">Don't see what you need? Just ask. If we can't do it, we'll point you to someone who can — no runaround.</p>
+        </div>
+    </section>
+
+    <!-- ========== ZIGZAG ROW #2 — image right, text left ========== -->
+    <section class="bg-wheat-50 py-16 sm:py-24">
+        <div class="max-w-4xl mx-auto px-5 sm:px-6">
+            <div class="flex flex-col md:flex-row-reverse gap-10 items-center">
+                <div class="md:w-5/12 flex-shrink-0">
+                    <img src="https://images.unsplash.com/photo-1625047509248-ec889cbff17f?auto=format&fit=crop&w=500&q=80"
+                         alt="Inside our shop" class="zigzag-img rounded-xl w-full h-[320px] object-cover shadow-lg">
+                </div>
+                <div class="md:w-7/12">
+                    <h2 class="font-heading text-2xl sm:text-3xl font-bold text-gray-900 mb-5">Our Promise to You</h2>
+                    <div class="space-y-5">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-8 h-8 bg-barn-500 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-white text-xs"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-900 text-sm">We'll explain it in plain English</h3>
+                                <p class="text-gray-400 text-sm mt-1">No jargon, no scare tactics. We'll show you the problem and talk through your options.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-8 h-8 bg-barn-500 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-white text-xs"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-900 text-sm">No work without your OK</h3>
+                                <p class="text-gray-400 text-sm mt-1">We'll give you a written estimate first. If the price changes, we call before doing anything.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-8 h-8 bg-barn-500 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-white text-xs"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-900 text-sm">We won't sell you what you don't need</h3>
+                                <p class="text-gray-400 text-sm mt-1">If your car just needs a $15 part, that's what we'll charge you. Period.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-8 h-8 bg-barn-500 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5">
+                                <i class="fa-solid fa-check text-white text-xs"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-gray-900 text-sm">2-year warranty on all repairs</h3>
+                                <p class="text-gray-400 text-sm mt-1">If something we fixed isn't right, bring it back. We'll make it right, free of charge.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== INLINE TESTIMONIAL #2 ========== -->
+    <section class="bg-denim-800">
+        <div class="max-w-3xl mx-auto px-5 sm:px-6 py-14 text-center">
+            <div class="flex justify-center mb-4 text-yellow-400 text-sm space-x-1">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <blockquote class="font-heading text-xl sm:text-2xl text-white italic leading-relaxed mb-5">
+                "I've been going to Dale for 15 years. He's worked on my truck, my wife's car, and now my son's first car. We wouldn't go anywhere else."
+            </blockquote>
+            <div class="text-sm font-bold text-gray-300">— Bobby Ramirez, Oak Hill Road</div>
+        </div>
+    </section>
+
+    <!-- ========== FAQ — Accordion ========== -->
+    <section id="faq" class="bg-white py-16 sm:py-24">
+        <div class="max-w-3xl mx-auto px-5 sm:px-6">
+            <div class="text-center mb-12">
+                <div class="flex items-center justify-center space-x-3 mb-4">
+                    <div class="h-1 w-10 bg-barn-500 rounded-full"></div>
+                    <span class="text-barn-500 text-sm font-bold uppercase tracking-wider">Common Questions</span>
+                    <div class="h-1 w-10 bg-barn-500 rounded-full"></div>
+                </div>
+                <h2 class="font-heading text-2xl sm:text-3xl font-bold text-gray-900">Folks usually ask us...</h2>
+            </div>
+
+            <div class="divide-y-2 divide-gray-100 border-y-2 border-gray-100" id="faq-list">
+                <div class="faq-item">
+                    <button class="w-full flex items-center justify-between py-5 px-1 text-left group" onclick="toggleFaq(this)">
+                        <span class="font-heading text-base font-bold text-gray-900 group-hover:text-barn-500 transition-colors pr-4">Do I need an appointment?</span>
+                        <i class="fa-solid fa-plus text-barn-500 text-sm faq-icon flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p class="text-gray-500 text-sm leading-relaxed pb-1">Nope! Walk-ins are always welcome. For bigger jobs, it helps to call ahead so we can plan the time, but for oil changes, inspections, and quick checks — just drive in.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="w-full flex items-center justify-between py-5 px-1 text-left group" onclick="toggleFaq(this)">
+                        <span class="font-heading text-base font-bold text-gray-900 group-hover:text-barn-500 transition-colors pr-4">What brands do you work on?</span>
+                        <i class="fa-solid fa-plus text-barn-500 text-sm faq-icon flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p class="text-gray-500 text-sm leading-relaxed pb-1">All of them. Ford, Chevy, Toyota, Honda, Ram, Jeep, Hyundai — you name it. Domestic and import, old and new. If you're not sure, give us a call and we'll let you know.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="w-full flex items-center justify-between py-5 px-1 text-left group" onclick="toggleFaq(this)">
+                        <span class="font-heading text-base font-bold text-gray-900 group-hover:text-barn-500 transition-colors pr-4">How long does an oil change take?</span>
+                        <i class="fa-solid fa-plus text-barn-500 text-sm faq-icon flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p class="text-gray-500 text-sm leading-relaxed pb-1">Usually about 20-30 minutes. We also do a quick visual inspection while we're under there — tires, brakes, belts, fluid levels — at no extra charge.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="w-full flex items-center justify-between py-5 px-1 text-left group" onclick="toggleFaq(this)">
+                        <span class="font-heading text-base font-bold text-gray-900 group-hover:text-barn-500 transition-colors pr-4">Do you give free estimates?</span>
+                        <i class="fa-solid fa-plus text-barn-500 text-sm faq-icon flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p class="text-gray-500 text-sm leading-relaxed pb-1">Yes. Bring it in or describe the issue over the phone and we'll give you a ballpark. For anything that needs a closer look, our diagnostic fee is $85 and we apply it toward the repair if you go ahead with the work.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="w-full flex items-center justify-between py-5 px-1 text-left group" onclick="toggleFaq(this)">
+                        <span class="font-heading text-base font-bold text-gray-900 group-hover:text-barn-500 transition-colors pr-4">Can I wait while my car is being fixed?</span>
+                        <i class="fa-solid fa-plus text-barn-500 text-sm faq-icon flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p class="text-gray-500 text-sm leading-relaxed pb-1">Absolutely. We've got a clean waiting area with coffee, Wi-Fi, and a TV. For quick jobs like oil changes and inspections, most folks wait. For bigger repairs, we'll call you when it's ready.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="w-full flex items-center justify-between py-5 px-1 text-left group" onclick="toggleFaq(this)">
+                        <span class="font-heading text-base font-bold text-gray-900 group-hover:text-barn-500 transition-colors pr-4">What forms of payment do you accept?</span>
+                        <i class="fa-solid fa-plus text-barn-500 text-sm faq-icon flex-shrink-0"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p class="text-gray-500 text-sm leading-relaxed pb-1">Cash, all major credit/debit cards, and checks from local customers. We also offer payment plans for larger repairs — just ask Dale.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== INLINE TESTIMONIAL #3 ========== -->
+    <section class="bg-wheat-100 border-y-2 border-gray-100">
+        <div class="max-w-3xl mx-auto px-5 sm:px-6 py-12 text-center">
+            <i class="fa-solid fa-quote-left text-barn-500/20 text-4xl mb-4"></i>
+            <blockquote class="font-heading text-xl sm:text-2xl text-gray-800 italic leading-relaxed mb-5">
+                "I was stranded on Route 9 with a dead alternator. Dale came out himself, towed me in, and had me back on the road same day. You just don't get that kind of service anymore."
+            </blockquote>
+            <div class="text-sm font-bold text-gray-600">— Susan Park, Cedar Lake</div>
+        </div>
+    </section>
+
+    <!-- ========== FIND US — Full-width map with floating contact card ========== -->
+    <section id="find-us" class="relative">
+        <!-- Full-width map -->
+        <div class="h-[400px] sm:h-[480px] w-full bg-gray-200">
+            <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d12093.02028585824!2d-74.12!3d40.73!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDQzJzQ4LjAiTiA3NMKwMDcnMTIuMCJX!5e0!3m2!1sen!2sus!4v1616516329025!5m2!1sen!2sus"
+                class="w-full h-full border-0"
+                allowfullscreen=""
+                loading="lazy"
+                title="Mitchell's Garage location">
+            </iframe>
+        </div>
+
+        <!-- Floating contact card -->
+        <div class="max-w-4xl mx-auto px-5 sm:px-6 relative">
+            <div class="bg-white border-2 border-gray-100 rounded-xl shadow-xl p-8 sm:p-10 -mt-24 relative z-10 max-w-lg">
+                <h3 class="font-heading text-xl font-bold text-gray-900 mb-6">Come See Us</h3>
+                <div class="space-y-5">
+                    <div class="flex items-start space-x-4">
+                        <i class="fa-solid fa-location-dot text-barn-500 mt-1"></i>
+                        <div>
+                            <div class="font-bold text-gray-900 text-sm">Address</div>
+                            <div class="text-gray-500 text-sm mt-0.5">102 Main Street<br>Cedarville, ST 54321</div>
+                            <a href="#" class="text-barn-500 text-sm font-semibold mt-1 inline-block hover:underline">Get Directions →</a>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <i class="fa-solid fa-phone text-barn-500 mt-1"></i>
+                        <div>
+                            <div class="font-bold text-gray-900 text-sm">Phone</div>
+                            <a href="tel:+15554321234" class="text-gray-500 text-sm hover:text-barn-500 transition-colors">(555) 432-1234</a>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <i class="fa-solid fa-clock text-barn-500 mt-1"></i>
+                        <div>
+                            <div class="font-bold text-gray-900 text-sm">Hours</div>
+                            <div class="text-gray-500 text-sm mt-0.5 space-y-0.5">
+                                <div>Monday – Friday: <strong class="text-gray-700">7:30am – 5:30pm</strong></div>
+                                <div>Saturday: <strong class="text-gray-700">8am – 12pm</strong></div>
+                                <div>Sunday: <strong class="text-barn-500">Closed</strong></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-start space-x-4">
+                        <i class="fa-solid fa-envelope text-barn-500 mt-1"></i>
+                        <div>
+                            <div class="font-bold text-gray-900 text-sm">Email</div>
+                            <a href="mailto:dale@mitchellsgarage.com" class="text-gray-500 text-sm hover:text-barn-500 transition-colors">dale@mitchellsgarage.com</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SIMPLE CTA ========== -->
+    <section class="bg-white py-20">
+        <div class="max-w-2xl mx-auto px-5 sm:px-6 text-center">
+            <!-- Stamp badge -->
+            <div class="inline-block stamp text-barn-500 mb-8">
+                <div class="stamp-inner">
+                    <div class="font-heading text-[10px] font-bold uppercase tracking-wider">Trusted Since</div>
+                    <div class="font-heading text-2xl font-black">2001</div>
+                    <div class="font-heading text-[10px] font-bold uppercase tracking-wider">Cedarville, ST</div>
+                </div>
+            </div>
+            <h2 class="font-heading text-2xl sm:text-3xl font-bold text-gray-900 mb-4">Need something fixed?</h2>
+            <p class="text-gray-500 mb-8">Call us, stop by, or shoot us an email. Walk-ins always welcome.</p>
+            <div class="flex flex-wrap justify-center gap-3">
+                <a href="tel:+15554321234" class="inline-flex items-center space-x-2 bg-barn-500 hover:bg-barn-600 text-white px-7 py-3.5 rounded-lg text-sm font-bold transition-all">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>Call Dale</span>
+                </a>
+                <a href="mailto:dale@mitchellsgarage.com" class="inline-flex items-center space-x-2 border-2 border-gray-200 hover:border-gray-300 text-gray-700 px-7 py-3.5 rounded-lg text-sm font-bold transition-all">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>Email Us</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER — Dead simple ========== -->
+    <footer class="bg-gray-900 text-white py-10">
+        <div class="max-w-4xl mx-auto px-5 sm:px-6">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div class="flex items-center space-x-2">
+                    <i class="fa-solid fa-warehouse text-barn-500"></i>
+                    <span class="font-heading text-base font-bold">Mitchell's Garage</span>
+                </div>
+                <div class="flex items-center space-x-6 text-sm text-gray-400">
+                    <span>102 Main St, Cedarville</span>
+                    <span class="hidden sm:inline">•</span>
+                    <a href="tel:+15554321234" class="hover:text-white transition-colors">(555) 432-1234</a>
+                </div>
+                <div class="flex space-x-3">
+                    <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-barn-500 flex items-center justify-center transition-colors"><i class="fa-brands fa-facebook-f text-xs"></i></a>
+                    <a href="#" class="w-9 h-9 rounded-full bg-white/10 hover:bg-barn-500 flex items-center justify-center transition-colors"><i class="fa-brands fa-google text-xs"></i></a>
+                </div>
+            </div>
+            <div class="border-t border-white/10 mt-8 pt-6 text-center">
+                <p class="text-gray-500 text-xs">&copy; 2025 Mitchell's Garage. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== MOBILE STICKY BAR ========== -->
+    <div class="fixed bottom-0 left-0 right-0 md:hidden z-50 bg-barn-500 shadow-[0_-4px_20px_rgba(0,0,0,0.15)]">
+        <a href="tel:+15554321234" class="flex items-center justify-center py-3.5 space-x-2 text-white font-bold text-sm">
+            <i class="fa-solid fa-phone animate-pulse"></i>
+            <span>Call Dale — (555) 432-1234</span>
+        </a>
+    </div>
+
+    <!-- ========== SCRIPTS ========== -->
+    <script>
+        // Mobile menu
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+            const icon = this.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-xmark');
+        });
+        document.querySelectorAll('#mobile-menu a[href^="#"]').forEach(l => {
+            l.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+                document.getElementById('mobile-menu-btn').querySelector('i').classList.add('fa-bars');
+                document.getElementById('mobile-menu-btn').querySelector('i').classList.remove('fa-xmark');
+            });
+        });
+
+        // FAQ accordion
+        function toggleFaq(btn) {
+            const item = btn.parentElement;
+            const wasOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+            if (!wasOpen) item.classList.add('open');
+        }
+    </script>
+
+</body>
+</html>

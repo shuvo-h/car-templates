@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LuxeShine Studio — Premium Auto Detailing & Ceramic Coating</title>
+    <meta name="description" content="Premium auto detailing studio specializing in ceramic coating, paint correction, and interior restoration. Concierge-level care for your vehicle.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        teal: { 550: '#0f766e', 650: '#0d6660' },
+                        sand: { 50: '#faf9f7', 100: '#f5f3ef', 200: '#ece8e1' },
+                        charcoal: { 800: '#1c1c1e', 900: '#141416', 950: '#0a0a0b' },
+                    },
+                    fontFamily: {
+                        display: ['"Playfair Display"', 'Georgia', 'serif'],
+                        body: ['Poppins', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        ::selection { background: #0f766e; color: white; }
+
+        /* Bento hover */
+        .bento-card { transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+        .bento-card:hover { transform: translateY(-4px); }
+        .bento-card:hover .bento-overlay { opacity: 1; }
+        .bento-overlay { opacity: 0; transition: opacity 0.4s ease; }
+
+        /* Masonry */
+        .masonry { columns: 3; column-gap: 16px; }
+        .masonry-item { break-inside: avoid; margin-bottom: 16px; }
+        @media (max-width: 1023px) { .masonry { columns: 2; } }
+        @media (max-width: 639px) { .masonry { columns: 1; } }
+
+        /* Horizontal drag scroll */
+        .drag-scroll { cursor: grab; overflow-x: auto; -ms-overflow-style: none; scrollbar-width: none; }
+        .drag-scroll::-webkit-scrollbar { display: none; }
+        .drag-scroll.dragging { cursor: grabbing; scroll-snap-type: none; }
+
+        /* Tabs */
+        .tab-btn.active { color: #0f766e; border-color: #0f766e; }
+        .tab-panel { display: none; }
+        .tab-panel.active { display: block; animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Scroll indicator bounce */
+        @keyframes softBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+        .scroll-hint { animation: softBounce 2s ease-in-out infinite; }
+    </style>
+</head>
+<body class="font-body text-charcoal-800 antialiased bg-white">
+
+    <!-- ========== NAV — Centered logo, split links ========== -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-white/80 backdrop-blur-xl border-b border-black/5 transition-all" id="header">
+        <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
+            <div class="flex items-center justify-between h-[72px]">
+                <!-- Left links -->
+                <nav class="hidden lg:flex items-center space-x-8">
+                    <a href="#services" class="text-[13px] font-medium text-gray-500 hover:text-teal-550 transition-colors uppercase tracking-wider">Services</a>
+                    <a href="#portfolio" class="text-[13px] font-medium text-gray-500 hover:text-teal-550 transition-colors uppercase tracking-wider">Portfolio</a>
+                    <a href="#pricing" class="text-[13px] font-medium text-gray-500 hover:text-teal-550 transition-colors uppercase tracking-wider">Packages</a>
+                </nav>
+
+                <!-- Center logo -->
+                <a href="#" class="absolute left-1/2 -translate-x-1/2 lg:static lg:translate-x-0">
+                    <div class="text-center">
+                        <span class="font-display text-2xl font-bold tracking-tight text-charcoal-900">Luxe<span class="text-teal-550">Shine</span></span>
+                    </div>
+                </a>
+
+                <!-- Right links -->
+                <nav class="hidden lg:flex items-center space-x-8">
+                    <a href="#reviews" class="text-[13px] font-medium text-gray-500 hover:text-teal-550 transition-colors uppercase tracking-wider">Reviews</a>
+                    <a href="tel:+15557890123" class="text-[13px] font-medium text-gray-500 hover:text-teal-550 transition-colors uppercase tracking-wider">
+                        <i class="fa-solid fa-phone text-[10px] mr-1"></i>(555) 789-0123
+                    </a>
+                    <a href="#book" class="bg-charcoal-900 hover:bg-charcoal-800 text-white text-[13px] font-semibold uppercase tracking-wider px-6 py-2.5 transition-all">
+                        Book Now
+                    </a>
+                </nav>
+
+                <button id="mobile-menu-btn" class="lg:hidden p-2 text-charcoal-800 relative z-10">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-black/5">
+            <div class="px-5 py-5 space-y-1">
+                <a href="#services" class="block py-3 text-sm font-medium text-gray-600 uppercase tracking-wider">Services</a>
+                <a href="#portfolio" class="block py-3 text-sm font-medium text-gray-600 uppercase tracking-wider">Portfolio</a>
+                <a href="#pricing" class="block py-3 text-sm font-medium text-gray-600 uppercase tracking-wider">Packages</a>
+                <a href="#reviews" class="block py-3 text-sm font-medium text-gray-600 uppercase tracking-wider">Reviews</a>
+                <div class="pt-3 border-t mt-3 space-y-3">
+                    <a href="tel:+15557890123" class="block py-2 text-sm font-medium text-teal-550"><i class="fa-solid fa-phone mr-2"></i>(555) 789-0123</a>
+                    <a href="#book" class="block text-center bg-charcoal-900 text-white py-3 text-sm font-semibold uppercase tracking-wider">Book Now</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== HERO — Full-screen editorial with scroll indicator ========== -->
+    <section id="home" class="relative h-screen flex items-end overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=1920&q=80"
+                 alt="Premium car detail close-up" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950 via-charcoal-950/40 to-transparent"></div>
+        </div>
+        <div class="relative w-full max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 pb-20 lg:pb-28">
+            <div class="max-w-3xl">
+                <p class="text-teal-400 text-sm font-semibold uppercase tracking-[0.25em] mb-5">Premium Auto Detailing Studio</p>
+                <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl text-white leading-[1.05] mb-6">
+                    Where <em class="italic font-normal">perfection</em><br>meets paint.
+                </h1>
+                <p class="text-gray-400 text-lg max-w-lg leading-relaxed mb-10">
+                    Ceramic coatings. Paint correction. Interior restoration. We obsess over every detail so your vehicle looks better than new.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#book" class="bg-teal-550 hover:bg-teal-650 text-white px-8 py-4 text-sm font-semibold uppercase tracking-wider transition-all">
+                        Book Your Detail
+                    </a>
+                    <a href="#portfolio" class="border border-white/25 hover:border-white/50 text-white px-8 py-4 text-sm font-semibold uppercase tracking-wider transition-all">
+                        View Our Work
+                    </a>
+                </div>
+            </div>
+            <!-- Scroll indicator -->
+            <div class="absolute bottom-8 right-10 hidden lg:flex flex-col items-center scroll-hint">
+                <span class="text-white/40 text-[10px] uppercase tracking-[0.3em] mb-3 rotate-90 origin-center translate-x-3">Scroll</span>
+                <div class="w-px h-12 bg-gradient-to-b from-white/40 to-transparent"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SERVICES — Bento grid (mixed sizes) ========== -->
+    <section id="services" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+                <div>
+                    <p class="text-teal-550 text-sm font-semibold uppercase tracking-[0.2em] mb-3">Our Services</p>
+                    <h2 class="font-display text-4xl sm:text-5xl font-bold text-charcoal-900 leading-tight">Meticulous care,<br><em class="italic font-normal">inside and out.</em></h2>
+                </div>
+                <p class="text-gray-400 max-w-md text-sm leading-relaxed lg:text-right">
+                    Every service is performed by trained specialists using only premium products. No shortcuts, no compromises.
+                </p>
+            </div>
+
+            <!-- Bento Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 auto-rows-[200px] lg:auto-rows-[240px]">
+                <!-- Card 1 — Large (2x2) -->
+                <div class="bento-card relative rounded-2xl overflow-hidden sm:col-span-2 sm:row-span-2 group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=800&q=80"
+                         alt="Ceramic coating application" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950/90 via-transparent to-transparent"></div>
+                    <div class="bento-overlay absolute inset-0 bg-teal-550/80 flex items-center justify-center">
+                        <span class="text-white text-sm font-semibold uppercase tracking-widest">Explore Service</span>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 p-7">
+                        <span class="text-teal-400 text-xs font-semibold uppercase tracking-widest">Signature Service</span>
+                        <h3 class="font-display text-2xl text-white mt-2">Ceramic Coating</h3>
+                        <p class="text-gray-300 text-sm mt-2 max-w-sm">Multi-layer nano-ceramic protection that delivers years of hydrophobic shine and UV defense.</p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bento-card relative rounded-2xl overflow-hidden group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=500&q=80"
+                         alt="Paint correction" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950/80 to-transparent"></div>
+                    <div class="bento-overlay absolute inset-0 bg-teal-550/80 flex items-center justify-center">
+                        <span class="text-white text-sm font-semibold uppercase tracking-widest">Explore</span>
+                    </div>
+                    <div class="absolute bottom-5 left-5">
+                        <h3 class="font-display text-lg text-white">Paint Correction</h3>
+                        <p class="text-gray-400 text-xs mt-1">Swirl removal & polish</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bento-card relative rounded-2xl overflow-hidden group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=500&q=80"
+                         alt="Interior detailing" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal-950/80 to-transparent"></div>
+                    <div class="bento-overlay absolute inset-0 bg-teal-550/80 flex items-center justify-center">
+                        <span class="text-white text-sm font-semibold uppercase tracking-widest">Explore</span>
+                    </div>
+                    <div class="absolute bottom-5 left-5">
+                        <h3 class="font-display text-lg text-white">Interior Detail</h3>
+                        <p class="text-gray-400 text-xs mt-1">Deep clean & restore</p>
+                    </div>
+                </div>
+
+                <!-- Card 4 — Wide (2x1) -->
+                <div class="bento-card relative rounded-2xl overflow-hidden sm:col-span-2 group cursor-pointer">
+                    <img src="https://images.unsplash.com/photo-1494976388531-d1058494ceb8?auto=format&fit=crop&w=900&q=80"
+                         alt="Full exterior detail" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-r from-charcoal-950/80 to-transparent"></div>
+                    <div class="bento-overlay absolute inset-0 bg-teal-550/80 flex items-center justify-center">
+                        <span class="text-white text-sm font-semibold uppercase tracking-widest">Explore Service</span>
+                    </div>
+                    <div class="absolute bottom-5 left-6 sm:top-1/2 sm:-translate-y-1/2 sm:bottom-auto">
+                        <h3 class="font-display text-xl text-white">Full Exterior Detail</h3>
+                        <p class="text-gray-300 text-xs mt-1 max-w-xs">Hand wash, clay bar, polish, sealant — the complete exterior transformation package.</p>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="bento-card relative rounded-2xl overflow-hidden group cursor-pointer bg-sand-100 flex items-center justify-center">
+                    <div class="text-center p-6">
+                        <i class="fa-solid fa-film text-teal-550 text-3xl mb-4"></i>
+                        <h3 class="font-display text-lg text-charcoal-900">PPF / Film</h3>
+                        <p class="text-gray-400 text-xs mt-2">Paint protection film installation</p>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="bento-card relative rounded-2xl overflow-hidden group cursor-pointer bg-sand-100 flex items-center justify-center">
+                    <div class="text-center p-6">
+                        <i class="fa-solid fa-tint text-teal-550 text-3xl mb-4"></i>
+                        <h3 class="font-display text-lg text-charcoal-900">Window Tint</h3>
+                        <p class="text-gray-400 text-xs mt-2">Premium ceramic film tinting</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PORTFOLIO — Masonry gallery with filter tabs ========== -->
+    <section id="portfolio" class="py-20 lg:py-28 bg-sand-50">
+        <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
+            <div class="text-center mb-14">
+                <p class="text-teal-550 text-sm font-semibold uppercase tracking-[0.2em] mb-3">Portfolio</p>
+                <h2 class="font-display text-4xl sm:text-5xl font-bold text-charcoal-900"><em class="italic font-normal">Our</em> recent work</h2>
+            </div>
+
+            <!-- Filter tabs -->
+            <div class="flex items-center justify-center flex-wrap gap-3 mb-12">
+                <button class="gallery-filter active text-sm font-medium px-5 py-2 rounded-full border border-charcoal-900 bg-charcoal-900 text-white transition-all" data-filter="all">All Work</button>
+                <button class="gallery-filter text-sm font-medium px-5 py-2 rounded-full border border-gray-200 text-gray-500 hover:border-charcoal-900 hover:text-charcoal-900 transition-all" data-filter="ceramic">Ceramic Coating</button>
+                <button class="gallery-filter text-sm font-medium px-5 py-2 rounded-full border border-gray-200 text-gray-500 hover:border-charcoal-900 hover:text-charcoal-900 transition-all" data-filter="correction">Paint Correction</button>
+                <button class="gallery-filter text-sm font-medium px-5 py-2 rounded-full border border-gray-200 text-gray-500 hover:border-charcoal-900 hover:text-charcoal-900 transition-all" data-filter="interior">Interior</button>
+            </div>
+
+            <!-- Masonry grid -->
+            <div class="masonry" id="gallery-grid">
+                <div class="masonry-item gallery-item rounded-xl overflow-hidden" data-category="ceramic">
+                    <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=600&q=80"
+                         alt="Red sports car ceramic coated" class="w-full hover:opacity-90 transition-opacity cursor-pointer">
+                </div>
+                <div class="masonry-item gallery-item rounded-xl overflow-hidden" data-category="interior">
+                    <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80"
+                         alt="Luxury interior detail" class="w-full hover:opacity-90 transition-opacity cursor-pointer">
+                </div>
+                <div class="masonry-item gallery-item rounded-xl overflow-hidden" data-category="correction">
+                    <img src="https://images.unsplash.com/photo-1494976388531-d1058494ceb8?auto=format&fit=crop&w=600&q=80"
+                         alt="Black car paint correction" class="w-full hover:opacity-90 transition-opacity cursor-pointer">
+                </div>
+                <div class="masonry-item gallery-item rounded-xl overflow-hidden" data-category="ceramic">
+                    <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=600&q=80"
+                         alt="White car ceramic finish" class="w-full hover:opacity-90 transition-opacity cursor-pointer">
+                </div>
+                <div class="masonry-item gallery-item rounded-xl overflow-hidden" data-category="correction">
+                    <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=600&q=80"
+                         alt="Sports car polished" class="w-full hover:opacity-90 transition-opacity cursor-pointer">
+                </div>
+                <div class="masonry-item gallery-item rounded-xl overflow-hidden" data-category="interior">
+                    <img src="https://images.unsplash.com/photo-1489824904134-891ab64532f1?auto=format&fit=crop&w=600&q=80"
+                         alt="Clean interior dashboard" class="w-full hover:opacity-90 transition-opacity cursor-pointer">
+                </div>
+                <div class="masonry-item gallery-item rounded-xl overflow-hidden" data-category="ceramic">
+                    <img src="https://images.unsplash.com/photo-1507136566006-cfc505b114fc?auto=format&fit=crop&w=600&q=80"
+                         alt="Mirror-like ceramic finish" class="w-full hover:opacity-90 transition-opacity cursor-pointer">
+                </div>
+                <div class="masonry-item gallery-item rounded-xl overflow-hidden" data-category="correction">
+                    <img src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=600&q=80"
+                         alt="Paint correction in progress" class="w-full hover:opacity-90 transition-opacity cursor-pointer">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PACKAGES — Tabbed pricing interface ========== -->
+    <section id="pricing" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-[1100px] mx-auto px-5 sm:px-8 lg:px-10">
+            <div class="text-center mb-14">
+                <p class="text-teal-550 text-sm font-semibold uppercase tracking-[0.2em] mb-3">Packages & Pricing</p>
+                <h2 class="font-display text-4xl sm:text-5xl font-bold text-charcoal-900">Choose your <em class="italic font-normal">level of care.</em></h2>
+            </div>
+
+            <!-- Tabs -->
+            <div class="flex justify-center mb-10">
+                <div class="inline-flex bg-sand-100 rounded-full p-1">
+                    <button class="tab-btn active text-sm font-semibold px-6 sm:px-8 py-3 rounded-full border-2 border-transparent transition-all" data-tab="exterior">Exterior</button>
+                    <button class="tab-btn text-sm font-semibold px-6 sm:px-8 py-3 rounded-full border-2 border-transparent text-gray-400 transition-all" data-tab="interior">Interior</button>
+                    <button class="tab-btn text-sm font-semibold px-6 sm:px-8 py-3 rounded-full border-2 border-transparent text-gray-400 transition-all" data-tab="complete">Complete</button>
+                </div>
+            </div>
+
+            <!-- Tab Panels -->
+            <!-- Exterior -->
+            <div class="tab-panel active" data-panel="exterior">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="border border-gray-100 rounded-2xl p-8 hover:border-teal-550/30 transition-colors">
+                        <div class="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-4">Essential</div>
+                        <div class="font-display text-4xl font-bold text-charcoal-900 mb-1">$149</div>
+                        <div class="text-gray-400 text-sm mb-6">Sedan / small SUV</div>
+                        <div class="h-px bg-gray-100 mb-6"></div>
+                        <ul class="space-y-3 mb-8 text-sm text-gray-500">
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>Hand wash & dry</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>Wheel & tire cleaning</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>Spray wax sealant</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>Window cleaning</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>Tire dressing</span></li>
+                        </ul>
+                        <a href="#book" class="block text-center border-2 border-charcoal-900 text-charcoal-900 hover:bg-charcoal-900 hover:text-white py-3 text-sm font-semibold uppercase tracking-wider transition-all">Select</a>
+                    </div>
+                    <div class="border-2 border-teal-550 rounded-2xl p-8 relative shadow-lg shadow-teal-550/10">
+                        <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-teal-550 text-white text-[10px] font-bold uppercase tracking-widest px-4 py-1 rounded-full">Popular</div>
+                        <div class="text-xs font-semibold text-teal-550 uppercase tracking-widest mb-4">Premium</div>
+                        <div class="font-display text-4xl font-bold text-charcoal-900 mb-1">$299</div>
+                        <div class="text-gray-400 text-sm mb-6">Sedan / small SUV</div>
+                        <div class="h-px bg-gray-100 mb-6"></div>
+                        <ul class="space-y-3 mb-8 text-sm text-gray-500">
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>Everything in Essential</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>Clay bar decontamination</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>One-step polish</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>Paint sealant (6-month)</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>Trim restoration</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>Engine bay wipe-down</span></li>
+                        </ul>
+                        <a href="#book" class="block text-center bg-teal-550 hover:bg-teal-650 text-white py-3 text-sm font-semibold uppercase tracking-wider transition-all">Select</a>
+                    </div>
+                    <div class="border border-gray-100 rounded-2xl p-8 hover:border-teal-550/30 transition-colors">
+                        <div class="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-4">Signature</div>
+                        <div class="font-display text-4xl font-bold text-charcoal-900 mb-1">$549</div>
+                        <div class="text-gray-400 text-sm mb-6">Sedan / small SUV</div>
+                        <div class="h-px bg-gray-100 mb-6"></div>
+                        <ul class="space-y-3 mb-8 text-sm text-gray-500">
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>Everything in Premium</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>Two-step paint correction</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>1-year ceramic sealant</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>Headlight restoration</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>Exhaust tip polish</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>Glass coating</span></li>
+                        </ul>
+                        <a href="#book" class="block text-center border-2 border-charcoal-900 text-charcoal-900 hover:bg-charcoal-900 hover:text-white py-3 text-sm font-semibold uppercase tracking-wider transition-all">Select</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interior -->
+            <div class="tab-panel" data-panel="interior">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="border border-gray-100 rounded-2xl p-8">
+                        <div class="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-4">Refresh</div>
+                        <div class="font-display text-4xl font-bold text-charcoal-900 mb-1">$129</div>
+                        <div class="text-gray-400 text-sm mb-6">Sedan / small SUV</div>
+                        <div class="h-px bg-gray-100 mb-6"></div>
+                        <ul class="space-y-3 mb-8 text-sm text-gray-500">
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>Full vacuum & blowout</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>Dashboard & console wipe</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>Window cleaning (inside)</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>Air freshener</span></li>
+                        </ul>
+                        <a href="#book" class="block text-center border-2 border-charcoal-900 text-charcoal-900 hover:bg-charcoal-900 hover:text-white py-3 text-sm font-semibold uppercase tracking-wider transition-all">Select</a>
+                    </div>
+                    <div class="border-2 border-teal-550 rounded-2xl p-8 relative shadow-lg shadow-teal-550/10">
+                        <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-teal-550 text-white text-[10px] font-bold uppercase tracking-widest px-4 py-1 rounded-full">Popular</div>
+                        <div class="text-xs font-semibold text-teal-550 uppercase tracking-widest mb-4">Deep Clean</div>
+                        <div class="font-display text-4xl font-bold text-charcoal-900 mb-1">$249</div>
+                        <div class="text-gray-400 text-sm mb-6">Sedan / small SUV</div>
+                        <div class="h-px bg-gray-100 mb-6"></div>
+                        <ul class="space-y-3 mb-8 text-sm text-gray-500">
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>Everything in Refresh</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>Steam cleaning</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>Carpet shampoo & extract</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>Leather conditioning</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>UV protectant on all surfaces</span></li>
+                        </ul>
+                        <a href="#book" class="block text-center bg-teal-550 hover:bg-teal-650 text-white py-3 text-sm font-semibold uppercase tracking-wider transition-all">Select</a>
+                    </div>
+                    <div class="border border-gray-100 rounded-2xl p-8">
+                        <div class="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-4">Restoration</div>
+                        <div class="font-display text-4xl font-bold text-charcoal-900 mb-1">$449</div>
+                        <div class="text-gray-400 text-sm mb-6">Sedan / small SUV</div>
+                        <div class="h-px bg-gray-100 mb-6"></div>
+                        <ul class="space-y-3 mb-8 text-sm text-gray-500">
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>Everything in Deep Clean</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>Stain removal treatment</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>Leather repair & dye touch-up</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>Odor elimination (ozone)</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>Ceramic interior coating</span></li>
+                        </ul>
+                        <a href="#book" class="block text-center border-2 border-charcoal-900 text-charcoal-900 hover:bg-charcoal-900 hover:text-white py-3 text-sm font-semibold uppercase tracking-wider transition-all">Select</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Complete -->
+            <div class="tab-panel" data-panel="complete">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+                    <div class="border border-gray-100 rounded-2xl p-8">
+                        <div class="text-xs font-semibold text-gray-400 uppercase tracking-widest mb-4">Complete Detail</div>
+                        <div class="font-display text-4xl font-bold text-charcoal-900 mb-1">$399</div>
+                        <div class="text-gray-400 text-sm mb-6">Interior + Exterior combined</div>
+                        <div class="h-px bg-gray-100 mb-6"></div>
+                        <ul class="space-y-3 mb-8 text-sm text-gray-500">
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>Premium Exterior package</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>Deep Clean Interior package</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>Engine bay detailing</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>Door jamb cleaning</span></li>
+                        </ul>
+                        <a href="#book" class="block text-center border-2 border-charcoal-900 text-charcoal-900 hover:bg-charcoal-900 hover:text-white py-3 text-sm font-semibold uppercase tracking-wider transition-all">Select</a>
+                    </div>
+                    <div class="border-2 border-teal-550 rounded-2xl p-8 relative shadow-lg shadow-teal-550/10">
+                        <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-teal-550 text-white text-[10px] font-bold uppercase tracking-widest px-4 py-1 rounded-full">Best Value</div>
+                        <div class="text-xs font-semibold text-teal-550 uppercase tracking-widest mb-4">Ultimate Package</div>
+                        <div class="font-display text-4xl font-bold text-charcoal-900 mb-1">$899</div>
+                        <div class="text-gray-400 text-sm mb-6">The full transformation</div>
+                        <div class="h-px bg-gray-100 mb-6"></div>
+                        <ul class="space-y-3 mb-8 text-sm text-gray-500">
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>Signature Exterior package</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>Restoration Interior package</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>2-year ceramic coating</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>Glass coating + rain repel</span></li>
+                            <li class="flex items-center space-x-3"><i class="fa-solid fa-check text-teal-550 text-xs"></i><span>Complimentary maintenance wash</span></li>
+                        </ul>
+                        <a href="#book" class="block text-center bg-teal-550 hover:bg-teal-650 text-white py-3 text-sm font-semibold uppercase tracking-wider transition-all">Select</a>
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-center text-gray-400 text-xs mt-8">Prices vary by vehicle size. SUV/Truck pricing available upon request.</p>
+        </div>
+    </section>
+
+    <!-- ========== WHY US — Large numbered blocks ========== -->
+    <section class="py-20 lg:py-28 bg-charcoal-900">
+        <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
+            <div class="text-center mb-16">
+                <p class="text-teal-400 text-sm font-semibold uppercase tracking-[0.2em] mb-3">Why LuxeShine</p>
+                <h2 class="font-display text-4xl sm:text-5xl font-bold text-white">The <em class="italic font-normal">difference</em> is in the details.</h2>
+            </div>
+
+            <div class="space-y-0">
+                <!-- Row 1 -->
+                <div class="flex flex-col lg:flex-row items-stretch border-t border-white/10">
+                    <div class="lg:w-1/2 py-10 lg:py-14 lg:pr-16 flex items-start space-x-6">
+                        <span class="font-display text-6xl font-bold text-white/5 leading-none flex-shrink-0">01</span>
+                        <div>
+                            <h3 class="font-display text-xl text-white mb-3">Certified Detailing Specialists</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed">Every team member is IDA-certified and trained on the latest techniques, coatings, and products. No amateurs, no shortcuts.</p>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2 py-10 lg:py-14 lg:pl-16 flex items-start space-x-6 lg:border-l border-white/10">
+                        <span class="font-display text-6xl font-bold text-white/5 leading-none flex-shrink-0">02</span>
+                        <div>
+                            <h3 class="font-display text-xl text-white mb-3">Premium Products Only</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed">We use Gtechniq, Gyeon, and CarPro products exclusively. Professional-grade coatings and cleaners with proven durability.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Row 2 -->
+                <div class="flex flex-col lg:flex-row items-stretch border-t border-white/10">
+                    <div class="lg:w-1/2 py-10 lg:py-14 lg:pr-16 flex items-start space-x-6">
+                        <span class="font-display text-6xl font-bold text-white/5 leading-none flex-shrink-0">03</span>
+                        <div>
+                            <h3 class="font-display text-xl text-white mb-3">Climate-Controlled Studio</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed">Our temperature and humidity-controlled facility ensures perfect curing conditions for every coating and sealant application.</p>
+                        </div>
+                    </div>
+                    <div class="lg:w-1/2 py-10 lg:py-14 lg:pl-16 flex items-start space-x-6 lg:border-l border-white/10">
+                        <span class="font-display text-6xl font-bold text-white/5 leading-none flex-shrink-0">04</span>
+                        <div>
+                            <h3 class="font-display text-xl text-white mb-3">Transparent Process</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed">We photograph every step and send you updates. You'll see exactly what we're doing and why. No mystery, no surprises on the bill.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TESTIMONIALS — Horizontal drag-scroll ========== -->
+    <section id="reviews" class="py-20 lg:py-28 bg-sand-50 overflow-hidden">
+        <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 mb-12">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                <div>
+                    <p class="text-teal-550 text-sm font-semibold uppercase tracking-[0.2em] mb-3">Client Reviews</p>
+                    <h2 class="font-display text-4xl sm:text-5xl font-bold text-charcoal-900">Words from our <em class="italic font-normal">clients.</em></h2>
+                </div>
+                <p class="text-gray-400 text-sm">Drag to scroll <i class="fa-solid fa-arrow-right text-xs ml-1"></i></p>
+            </div>
+        </div>
+
+        <div class="drag-scroll flex gap-6 px-5 sm:px-8 lg:px-10 pb-4" id="reviews-scroll">
+            <!-- Review 1 -->
+            <div class="flex-shrink-0 w-[360px] sm:w-[420px] bg-white border border-gray-100 rounded-2xl p-8">
+                <div class="flex text-teal-550 text-xs mb-5 space-x-0.5">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="text-charcoal-800 text-sm leading-relaxed mb-6">"My black Model 3 had swirl marks everywhere. After LuxeShine's two-step correction and ceramic coating, it looks like liquid glass. Absolutely jaw-dropping. Worth every penny."</p>
+                <div class="flex items-center space-x-3 pt-5 border-t border-gray-100">
+                    <div class="w-10 h-10 rounded-full bg-teal-550/10 flex items-center justify-center"><span class="text-teal-550 font-bold text-sm">JL</span></div>
+                    <div>
+                        <div class="font-semibold text-charcoal-900 text-sm">James Liu</div>
+                        <div class="text-gray-400 text-xs">Tesla Model 3 — Ceramic Coating</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="flex-shrink-0 w-[360px] sm:w-[420px] bg-white border border-gray-100 rounded-2xl p-8">
+                <div class="flex text-teal-550 text-xs mb-5 space-x-0.5">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="text-charcoal-800 text-sm leading-relaxed mb-6">"I have two kids and a dog. My Tahoe interior was a disaster. They made it look factory-new. The leather conditioning is incredible — smells amazing and feels soft again."</p>
+                <div class="flex items-center space-x-3 pt-5 border-t border-gray-100">
+                    <div class="w-10 h-10 rounded-full bg-teal-550/10 flex items-center justify-center"><span class="text-teal-550 font-bold text-sm">KM</span></div>
+                    <div>
+                        <div class="font-semibold text-charcoal-900 text-sm">Karen Mitchell</div>
+                        <div class="text-gray-400 text-xs">Chevy Tahoe — Interior Restoration</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="flex-shrink-0 w-[360px] sm:w-[420px] bg-white border border-gray-100 rounded-2xl p-8">
+                <div class="flex text-teal-550 text-xs mb-5 space-x-0.5">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="text-charcoal-800 text-sm leading-relaxed mb-6">"These guys are artists. I brought in my Porsche for a full correction and Gtechniq Crystal Serum coating. The depth and clarity of the paint is unreal. They sent progress photos throughout."</p>
+                <div class="flex items-center space-x-3 pt-5 border-t border-gray-100">
+                    <div class="w-10 h-10 rounded-full bg-teal-550/10 flex items-center justify-center"><span class="text-teal-550 font-bold text-sm">DP</span></div>
+                    <div>
+                        <div class="font-semibold text-charcoal-900 text-sm">Derek Patel</div>
+                        <div class="text-gray-400 text-xs">Porsche 911 — Correction + Ceramic</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review 4 -->
+            <div class="flex-shrink-0 w-[360px] sm:w-[420px] bg-white border border-gray-100 rounded-2xl p-8">
+                <div class="flex text-teal-550 text-xs mb-5 space-x-0.5">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="text-charcoal-800 text-sm leading-relaxed mb-6">"I've tried 4 other detailers in town. None of them come close to LuxeShine. The attention to detail is on another level. My white BMW stays clean for weeks after their ceramic coating."</p>
+                <div class="flex items-center space-x-3 pt-5 border-t border-gray-100">
+                    <div class="w-10 h-10 rounded-full bg-teal-550/10 flex items-center justify-center"><span class="text-teal-550 font-bold text-sm">SN</span></div>
+                    <div>
+                        <div class="font-semibold text-charcoal-900 text-sm">Sofia Nguyen</div>
+                        <div class="text-gray-400 text-xs">BMW X5 — Ultimate Package</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== BOOKING — Large typography + inline form ========== -->
+    <section id="book" class="py-20 lg:py-28 bg-white">
+        <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+                <!-- Left — big text -->
+                <div>
+                    <p class="text-teal-550 text-sm font-semibold uppercase tracking-[0.2em] mb-4">Book Your Appointment</p>
+                    <h2 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-charcoal-900 leading-[1.1] mb-6">
+                        Ready for the <em class="italic font-normal">LuxeShine</em> treatment?
+                    </h2>
+                    <p class="text-gray-400 text-base leading-relaxed mb-8">
+                        Fill out the form and we'll confirm your appointment within 2 hours. Or call us directly for same-week availability.
+                    </p>
+                    <div class="flex items-center space-x-6">
+                        <a href="tel:+15557890123" class="flex items-center space-x-3 group">
+                            <div class="w-12 h-12 rounded-full border-2 border-charcoal-900 flex items-center justify-center group-hover:bg-charcoal-900 group-hover:text-white transition-all">
+                                <i class="fa-solid fa-phone text-sm"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-gray-400 font-medium">Call us</div>
+                                <div class="text-charcoal-900 font-semibold text-sm">(555) 789-0123</div>
+                            </div>
+                        </a>
+                        <a href="https://instagram.com" class="flex items-center space-x-3 group">
+                            <div class="w-12 h-12 rounded-full border-2 border-charcoal-900 flex items-center justify-center group-hover:bg-charcoal-900 group-hover:text-white transition-all">
+                                <i class="fa-brands fa-instagram text-sm"></i>
+                            </div>
+                            <div>
+                                <div class="text-xs text-gray-400 font-medium">Follow us</div>
+                                <div class="text-charcoal-900 font-semibold text-sm">@luxeshine</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right — form -->
+                <div class="bg-sand-50 border border-sand-200 rounded-2xl p-8 sm:p-10">
+                    <form class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Name</label>
+                                <input type="text" placeholder="Full name" class="w-full px-4 py-3.5 rounded-xl bg-white border border-sand-200 text-charcoal-800 placeholder-gray-300 focus:border-teal-550 focus:ring-1 focus:ring-teal-550/20 outline-none transition-all text-sm">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Phone</label>
+                                <input type="tel" placeholder="(555) 000-0000" class="w-full px-4 py-3.5 rounded-xl bg-white border border-sand-200 text-charcoal-800 placeholder-gray-300 focus:border-teal-550 focus:ring-1 focus:ring-teal-550/20 outline-none transition-all text-sm">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Vehicle</label>
+                            <input type="text" placeholder="Year, Make, Model, Color" class="w-full px-4 py-3.5 rounded-xl bg-white border border-sand-200 text-charcoal-800 placeholder-gray-300 focus:border-teal-550 focus:ring-1 focus:ring-teal-550/20 outline-none transition-all text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Service</label>
+                            <select class="w-full px-4 py-3.5 rounded-xl bg-white border border-sand-200 text-gray-400 focus:border-teal-550 focus:ring-1 focus:ring-teal-550/20 outline-none transition-all text-sm">
+                                <option value="">Select a package...</option>
+                                <option>Exterior — Essential ($149)</option>
+                                <option>Exterior — Premium ($299)</option>
+                                <option>Exterior — Signature ($549)</option>
+                                <option>Interior — Refresh ($129)</option>
+                                <option>Interior — Deep Clean ($249)</option>
+                                <option>Interior — Restoration ($449)</option>
+                                <option>Complete Detail ($399)</option>
+                                <option>Ultimate Package ($899)</option>
+                                <option>Ceramic Coating — Custom Quote</option>
+                                <option>PPF — Custom Quote</option>
+                                <option>Not sure yet</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-2">Notes</label>
+                            <textarea rows="3" placeholder="Any specifics about your vehicle or concerns..." class="w-full px-4 py-3.5 rounded-xl bg-white border border-sand-200 text-charcoal-800 placeholder-gray-300 focus:border-teal-550 focus:ring-1 focus:ring-teal-550/20 outline-none transition-all text-sm resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-charcoal-900 hover:bg-charcoal-800 text-white py-4 text-sm font-semibold uppercase tracking-wider transition-all">
+                            Request Appointment
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER — Editorial 2-column ========== -->
+    <footer class="bg-charcoal-950 text-white py-16">
+        <div class="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10">
+            <!-- Top -->
+            <div class="flex flex-col lg:flex-row justify-between gap-12 mb-14">
+                <div class="max-w-sm">
+                    <span class="font-display text-2xl font-bold">Luxe<span class="text-teal-400">Shine</span></span>
+                    <p class="text-gray-500 text-sm mt-4 leading-relaxed">Premium auto detailing studio. Ceramic coating, paint correction, and interior restoration for discerning vehicle owners.</p>
+                    <div class="flex space-x-3 mt-6">
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/5 hover:bg-teal-550 flex items-center justify-center text-gray-500 hover:text-white transition-all"><i class="fa-brands fa-instagram text-sm"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/5 hover:bg-teal-550 flex items-center justify-center text-gray-500 hover:text-white transition-all"><i class="fa-brands fa-facebook-f text-sm"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/5 hover:bg-teal-550 flex items-center justify-center text-gray-500 hover:text-white transition-all"><i class="fa-brands fa-tiktok text-sm"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-full bg-white/5 hover:bg-teal-550 flex items-center justify-center text-gray-500 hover:text-white transition-all"><i class="fa-brands fa-youtube text-sm"></i></a>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-10">
+                    <div>
+                        <h4 class="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-4">Services</h4>
+                        <ul class="space-y-2.5 text-sm text-gray-500">
+                            <li><a href="#" class="hover:text-teal-400 transition-colors">Ceramic Coating</a></li>
+                            <li><a href="#" class="hover:text-teal-400 transition-colors">Paint Correction</a></li>
+                            <li><a href="#" class="hover:text-teal-400 transition-colors">Interior Detail</a></li>
+                            <li><a href="#" class="hover:text-teal-400 transition-colors">Exterior Detail</a></li>
+                            <li><a href="#" class="hover:text-teal-400 transition-colors">PPF / Window Tint</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-4">Studio</h4>
+                        <ul class="space-y-2.5 text-sm text-gray-500">
+                            <li><a href="#" class="hover:text-teal-400 transition-colors">Portfolio</a></li>
+                            <li><a href="#" class="hover:text-teal-400 transition-colors">Packages</a></li>
+                            <li><a href="#" class="hover:text-teal-400 transition-colors">Reviews</a></li>
+                            <li><a href="#" class="hover:text-teal-400 transition-colors">About Us</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="text-xs font-semibold uppercase tracking-widest text-gray-400 mb-4">Contact</h4>
+                        <ul class="space-y-2.5 text-sm text-gray-500">
+                            <li>(555) 789-0123</li>
+                            <li>hello@luxeshine.com</li>
+                            <li>321 Studio Lane<br>Suite 8, Anytown ST</li>
+                            <li class="pt-1">Mon-Sat: By Appointment</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!-- Bottom -->
+            <div class="border-t border-white/5 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-gray-600 text-xs">&copy; 2025 LuxeShine Studio. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-600 hover:text-gray-400 text-xs transition-colors">Privacy</a>
+                    <a href="#" class="text-gray-600 hover:text-gray-400 text-xs transition-colors">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========== MOBILE STICKY BAR ========== -->
+    <div class="fixed bottom-0 left-0 right-0 lg:hidden z-50 bg-charcoal-900 border-t border-white/5">
+        <div class="flex">
+            <a href="tel:+15557890123" class="flex-1 flex items-center justify-center py-3.5 space-x-2 text-gray-300 text-sm font-medium border-r border-white/10">
+                <i class="fa-solid fa-phone text-xs"></i><span>Call</span>
+            </a>
+            <a href="#book" class="flex-1 flex items-center justify-center py-3.5 space-x-2 text-white text-sm font-semibold bg-teal-550">
+                <i class="fa-regular fa-calendar text-xs"></i><span>Book Now</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- ========== SCRIPTS ========== -->
+    <script>
+        // Mobile menu
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+            const icon = this.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-xmark');
+        });
+        document.querySelectorAll('#mobile-menu a[href^="#"]').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('mobile-menu').classList.add('hidden');
+                document.getElementById('mobile-menu-btn').querySelector('i').classList.add('fa-bars');
+                document.getElementById('mobile-menu-btn').querySelector('i').classList.remove('fa-xmark');
+            });
+        });
+
+        // Tabs
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.style.background = ''; b.style.color = ''; });
+                btn.classList.add('active');
+                const tab = btn.dataset.tab;
+                document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+                document.querySelector(`[data-panel="${tab}"]`).classList.add('active');
+            });
+        });
+
+        // Gallery filter
+        document.querySelectorAll('.gallery-filter').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.gallery-filter').forEach(b => {
+                    b.classList.remove('bg-charcoal-900', 'text-white', 'border-charcoal-900');
+                    b.classList.add('border-gray-200', 'text-gray-500');
+                });
+                btn.classList.add('bg-charcoal-900', 'text-white', 'border-charcoal-900');
+                btn.classList.remove('border-gray-200', 'text-gray-500');
+                const filter = btn.dataset.filter;
+                document.querySelectorAll('.gallery-item').forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        item.style.display = '';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Drag scroll for testimonials
+        const scrollEl = document.getElementById('reviews-scroll');
+        let isDown = false, startX, scrollLeft;
+        scrollEl.addEventListener('mousedown', (e) => { isDown = true; scrollEl.classList.add('dragging'); startX = e.pageX - scrollEl.offsetLeft; scrollLeft = scrollEl.scrollLeft; });
+        scrollEl.addEventListener('mouseleave', () => { isDown = false; scrollEl.classList.remove('dragging'); });
+        scrollEl.addEventListener('mouseup', () => { isDown = false; scrollEl.classList.remove('dragging'); });
+        scrollEl.addEventListener('mousemove', (e) => { if (!isDown) return; e.preventDefault(); const x = e.pageX - scrollEl.offsetLeft; scrollEl.scrollLeft = scrollLeft - (x - startX) * 1.5; });
+    </script>
+
+</body>
+</html>
